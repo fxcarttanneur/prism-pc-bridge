@@ -11,25 +11,25 @@ refer to columns of the valuation ledger (`ValuationResult.ledger`, written to `
 
 | Symbol | Code | Meaning |
 | :-- | :-- | :-- |
-| $P_t$ | `p_earned` | Local GAAP earned premium, pro rata temporis |
-| $R_t$ | `isr_rev` | IFRS 17 insurance revenue (PAA, IFRS 17.B126) |
-| $\Delta^{\text{rev}}_t$ | `delta_rev` | $R_t - P_t$ |
-| $Q_t$ | `paid` | Claims paid |
-| $V^{\text{nom}}_t$ | `lic_undisc` | Nominal (undiscounted) claims reserve, Local GAAP |
-| $V^{\text{disc}}_t$ | `lic_disc` | Discounted LIC, IFRS 17 (best estimate, excluding RA) |
-| $L_t$ | `L_lgaap` | Local GAAP claims incurred, $Q_t + V^{\text{nom}}_t - V^{\text{nom}}_{t-1}$ |
-| $I_t$ | `ifie_exp` | Insurance finance expense on the LIC (unwind plus rate change); `ifie` $= -I_t$ |
-| $C_t$ | `C_inc_disc` | IFRS 17 incurred claims in ISE, $Q_t + V^{\text{disc}}_t - V^{\text{disc}}_{t-1} - I_t$ |
-| $A_t$ | `acq_incurred` | Acquisition expenses incurred (B65(e) bucket, commissions included) |
-| $K_t$ | `commissions` | Broker commissions (subset of $A_t$) |
-| $D_t$ | `E_lgaap_dac` | Local GAAP acquisition expense: DAC amortisation of commissions plus non-commission acquisition cost |
-| $E^{\text{acq}}_t$ | `E_b65_acq` | IFRS 17 acquisition expense: IACF amortisation, or $A_t$ when IFRS 17.59(a) is elected |
-| $E^{\text{maint}}_t$ | `E_b65_maint` | Directly attributable maintenance and claims handling (IFRS 17.B65) |
-| $E^{66}_t$ | `E_b66` | Non-attributable overhead (IFRS 17.B66(d)) |
-| $M_t$ | `E_lgaap_maint` | Local GAAP non-acquisition expense, $E^{\text{maint}}_t + E^{66}_t$ |
-| $RA_t$, $LC_t$ | `ra`, `lc` | Risk Adjustment and Loss Component balances; $\Delta RA_t$, $\Delta LC_t$ their changes |
-| $ISE_t$ | `ise` | Insurance service expenses, $C_t + E^{\text{maint}}_t + E^{\text{acq}}_t + \Delta RA_t + \Delta LC_t$ |
-| $ISR_t$ | `isr` | Insurance service result, $R_t - ISE_t$ |
+| $$P_t$$ | `p_earned` | Local GAAP earned premium, pro rata temporis |
+| $$R_t$$ | `isr_rev` | IFRS 17 insurance revenue (PAA, IFRS 17.B126) |
+| $$\Delta^{\text{rev}}_t$$ | `delta_rev` | $$R_t - P_t$$ |
+| $$Q_t$$ | `paid` | Claims paid |
+| $$V^{\text{nom}}_t$$ | `lic_undisc` | Nominal (undiscounted) claims reserve, Local GAAP |
+| $$V^{\text{disc}}_t$$ | `lic_disc` | Discounted LIC, IFRS 17 (best estimate, excluding RA) |
+| $$L_t$$ | `L_lgaap` | Local GAAP claims incurred, $$Q_t + V^{\text{nom}}_t - V^{\text{nom}}_{t-1}$$ |
+| $$I_t$$ | `ifie_exp` | Insurance finance expense on the LIC (unwind plus rate change); `ifie` $$= -I_t$$ |
+| $$C_t$$ | `C_inc_disc` | IFRS 17 incurred claims in ISE, $$Q_t + V^{\text{disc}}_t - V^{\text{disc}}_{t-1} - I_t$$ |
+| $$A_t$$ | `acq_incurred` | Acquisition expenses incurred (B65(e) bucket, commissions included) |
+| $$K_t$$ | `commissions` | Broker commissions (subset of $$A_t$$) |
+| $$D_t$$ | `E_lgaap_dac` | Local GAAP acquisition expense: DAC amortisation of commissions plus non-commission acquisition cost |
+| $$E^{\text{acq}}_t$$ | `E_b65_acq` | IFRS 17 acquisition expense: IACF amortisation, or $$A_t$$ when IFRS 17.59(a) is elected |
+| $$E^{\text{maint}}_t$$ | `E_b65_maint` | Directly attributable maintenance and claims handling (IFRS 17.B65) |
+| $$E^{66}_t$$ | `E_b66` | Non-attributable overhead (IFRS 17.B66(d)) |
+| $$M_t$$ | `E_lgaap_maint` | Local GAAP non-acquisition expense, $$E^{\text{maint}}_t + E^{66}_t$$ |
+| $$RA_t$$, $$LC_t$$ | `ra`, `lc` | Risk Adjustment and Loss Component balances; $$\Delta RA_t$$, $$\Delta LC_t$$ their changes |
+| $$ISE_t$$ | `ise` | Insurance service expenses, $$C_t + E^{\text{maint}}_t + E^{\text{acq}}_t + \Delta RA_t + \Delta LC_t$$ |
+| $$ISR_t$$ | `isr` | Insurance service result, $$R_t - ISE_t$$ |
 
 Both ledgers report investment management expenses (`E_invest`) in the investment result. They are therefore outside
 both Combined Ratios and both sides of the conservation identity.
@@ -51,15 +51,15 @@ with
 
 $$\Delta_{\text{Exp}} = \frac{E^{\text{maint}}_t - M_t}{P_t}, \quad \Delta_{\text{DAC}} = \frac{E^{\text{acq}}_t - D_t}{P_t}, \quad \Delta_{\text{Disc}} = \frac{C_t - L_t}{P_t}, \quad \Delta_{\text{RA/LC}} = \frac{\Delta RA_t + \Delta LC_t}{P_t}, \quad \varepsilon_{\text{denom}} = \frac{ISE_t}{R_t} - \frac{ISE_t}{P_t}.$$
 
-*Proof.* Add and subtract $ISE_t / P_t$:
+*Proof.* Add and subtract $$ISE_t / P_t$$:
 
 $$CR^{\text{IFRS 17}}_t - CR^{\text{LGAAP}}_t = \frac{ISE_t - (L_t + M_t + D_t)}{P_t} + \left(\frac{ISE_t}{R_t} - \frac{ISE_t}{P_t}\right).$$
 
-Expanding $ISE_t$ and regrouping its numerator term by term against the Local GAAP numerator,
+Expanding $$ISE_t$$ and regrouping its numerator term by term against the Local GAAP numerator,
 
 $$ISE_t - (L_t + M_t + D_t) = (E^{\text{maint}}_t - M_t) + (E^{\text{acq}}_t - D_t) + (C_t - L_t) + (\Delta RA_t + \Delta LC_t),$$
 
-which, divided by $P_t$, gives the four drivers. The second bracket is $\varepsilon_{\text{denom}}$ by definition. $\square$
+which, divided by $$P_t$$, gives the four drivers. The second bracket is $$\varepsilon_{\text{denom}}$$ by definition. $$\square$$
 
 The identity leaves no residual, and the order of the drivers does not matter. Each driver is a CHF difference over the
 same denominator, and the whole denominator effect sits in one term. A sequential attribution would give different
@@ -67,21 +67,21 @@ steps in a different order. This walk does not.
 
 **What each driver contains.**
 
-* $\Delta_{\text{Exp}}$: because $M_t = E^{\text{maint}}_t + E^{66}_t$, the numerator is exactly $-E^{66}_t$. The driver is
+* $$\Delta_{\text{Exp}}$$: because $$M_t = E^{\text{maint}}_t + E^{66}_t$$, the numerator is exactly $$-E^{66}_t$$. The driver is
   never positive. It is the B66 overhead ratio with the sign reversed.
-* $\Delta_{\text{DAC}}$: $E^{\text{acq}}_t - D_t$. For a line that defers IACF, IFRS 17 amortises *all* acquisition cash
+* $$\Delta_{\text{DAC}}$$: $$E^{\text{acq}}_t - D_t$$. For a line that defers IACF, IFRS 17 amortises *all* acquisition cash
   flows on the revenue pattern, while Local GAAP defers only commissions, pro rata, and expenses the rest. For Property,
   which elects IFRS 17.59(a), IFRS 17 expenses everything when incurred and Local GAAP still defers commissions. The
   driver is purely a matter of timing and sums to zero over the life of each cohort (section 2.5).
-* $\Delta_{\text{Disc}}$: $C_t - L_t = (V^{\text{disc}}_t - V^{\text{disc}}_{t-1}) - (V^{\text{nom}}_t - V^{\text{nom}}_{t-1}) - I_t$.
+* $$\Delta_{\text{Disc}}$$: $$C_t - L_t = (V^{\text{disc}}_t - V^{\text{disc}}_{t-1}) - (V^{\text{nom}}_t - V^{\text{nom}}_{t-1}) - I_t$$.
   New claims enter IFRS 17 at their present value. The unwind and the effect of rate changes leave the insurance
   service result and go to IFIE. This driver is mostly about presentation, not timing. Over the life of the book
-  $\sum_t (C_t - L_t) = -\sum_t I_t$: the discount that IFRS 17 takes off incurred claims comes back through IFIE,
+  $$\sum_t (C_t - L_t) = -\sum_t I_t$$: the discount that IFRS 17 takes off incurred claims comes back through IFIE,
   outside the Combined Ratio. In the synthetic close the driver is negative in every quarter and shrinks as the reserves
   run off.
-* $\Delta_{\text{RA/LC}}$: the change in the Risk Adjustment (presented wholly in the insurance service result,
+* $$\Delta_{\text{RA/LC}}$$: the change in the Risk Adjustment (presented wholly in the insurance service result,
   IFRS 17.81) and in the Loss Component.
-* $\varepsilon_{\text{denom}}$: zero when revenue follows the pro rata pattern, as for Motor and Commercial Liability,
+* $$\varepsilon_{\text{denom}}$$: zero when revenue follows the pro rata pattern, as for Motor and Commercial Liability,
   whose risk is the same in every season. It is not zero for Property, whose risk is seasonal.
 
 ## 2.4 The CHF numerator walk
@@ -112,11 +112,11 @@ Define the Local GAAP underwriting result and the comparable IFRS 17 result
 
 $$U^{\text{LGAAP}}_t = P_t - L_t - M_t - D_t \quad (\texttt{uw\_result\_lgaap}), \qquad U^{\text{IFRS}}_t = ISR_t - I_t - E^{66}_t \quad (\texttt{ifrs\_result\_ex\_b66}).$$
 
-$U^{\text{IFRS}}_t$ is the insurance service result plus insurance finance income, less the overhead that IFRS 17
+$$U^{\text{IFRS}}_t$$ is the insurance service result plus insurance finance income, less the overhead that IFRS 17
 presents outside the insurance service result. Both results then carry the same costs.
 
-**Proposition 2.** Let $T$ be the run-off horizon (`HORIZON`), at which every claim is paid and every balance
-($V^{\text{nom}}$, $V^{\text{disc}}$, $RA$, $LC$, LRC, IACF asset, DAC) is nil, with all opening balances nil at $t = 0$.
+**Proposition 2.** Let $$T$$ be the run-off horizon (`HORIZON`), at which every claim is paid and every balance
+($$V^{\text{nom}}$$, $$V^{\text{disc}}$$, $$RA$$, $$LC$$, LRC, IACF asset, DAC) is nil, with all opening balances nil at $$t = 0$$.
 Then
 
 $$\sum_{t=1}^{T} U^{\text{LGAAP}}_t = \sum_{t=1}^{T} U^{\text{IFRS}}_t.$$
@@ -125,20 +125,20 @@ $$\sum_{t=1}^{T} U^{\text{LGAAP}}_t = \sum_{t=1}^{T} U^{\text{IFRS}}_t.$$
 
 $$U^{\text{IFRS}}_t - U^{\text{LGAAP}}_t = \Delta^{\text{rev}}_t - (C_t + I_t - L_t) - (E^{\text{acq}}_t - D_t) - \Delta RA_t - \Delta LC_t,$$
 
-because $E^{\text{maint}}_t + E^{66}_t = M_t$ cancels the expense boundary exactly. Sum over $t = 1 \dots T$ and take each
+because $$E^{\text{maint}}_t + E^{66}_t = M_t$$ cancels the expense boundary exactly. Sum over $$t = 1 \dots T$$ and take each
 term in turn.
 
 1. *Revenue.* Each cohort's revenue weights and pro rata weights both sum to one over its coverage period
-   (`revenue_weights`, `lgaap_earning_weights`), so $\sum_t R_t = \sum_t P_t = \sum_t \text{GWP}_t$ and
-   $\sum_t \Delta^{\text{rev}}_t = 0$.
-2. *Claims.* $C_t + I_t = Q_t + V^{\text{disc}}_t - V^{\text{disc}}_{t-1}$ and $L_t = Q_t + V^{\text{nom}}_t - V^{\text{nom}}_{t-1}$.
-   Both telescope: $\sum_t (C_t + I_t - L_t) = (V^{\text{disc}}_T - V^{\text{disc}}_0) - (V^{\text{nom}}_T - V^{\text{nom}}_0) = 0$.
+   (`revenue_weights`, `lgaap_earning_weights`), so $$\sum_t R_t = \sum_t P_t = \sum_t \text{GWP}_t$$ and
+   $$\sum_t \Delta^{\text{rev}}_t = 0$$.
+2. *Claims.* $$C_t + I_t = Q_t + V^{\text{disc}}_t - V^{\text{disc}}_{t-1}$$ and $$L_t = Q_t + V^{\text{nom}}_t - V^{\text{nom}}_{t-1}$$.
+   Both telescope: $$\sum_t (C_t + I_t - L_t) = (V^{\text{disc}}_T - V^{\text{disc}}_0) - (V^{\text{nom}}_T - V^{\text{nom}}_0) = 0$$.
 3. *Acquisition.* Under IFRS 17, each cohort's acquisition cash flows are amortised with weights that sum to one, or
    expensed at once. Under Local GAAP, commissions are amortised with weights that sum to one and the rest is expensed.
-   Both therefore sum to $\sum_t A_t$, and $\sum_t (E^{\text{acq}}_t - D_t) = 0$.
-4. *Margins.* $\sum_t \Delta RA_t = RA_T - RA_0 = 0$ and $\sum_t \Delta LC_t = LC_T - LC_0 = 0$.
+   Both therefore sum to $$\sum_t A_t$$, and $$\sum_t (E^{\text{acq}}_t - D_t) = 0$$.
+4. *Margins.* $$\sum_t \Delta RA_t = RA_T - RA_0 = 0$$ and $$\sum_t \Delta LC_t = LC_T - LC_0 = 0$$.
 
-Every term is zero, which proves the proposition. $\square$
+Every term is zero, which proves the proposition. $$\square$$
 
 Two remarks for reviewers:
 

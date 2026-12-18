@@ -6,3 +6,11 @@ outputs/
 prompts.txt
 .venv/
 CLAUDE.md
+build/
+dist/
+_site/
+lite/_content/
+lite/_wheels/
+lite/.cache/
+.jupyterlite.doit.db
+lite/.jupyterlite.doit.db

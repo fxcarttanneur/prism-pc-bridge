@@ -7,6 +7,9 @@ code cell is a regression test of the narrative as well as of the code.
 
 from __future__ import annotations
 
+import ast
+import asyncio
+import inspect
 import json
 import os
 import re
@@ -42,7 +45,11 @@ def test_notebook_executes(monkeypatch: pytest.MonkeyPatch) -> None:
     ns: dict = {"__name__": "__notebook__"}
     for i, src in enumerate(_cells("code")):
         try:
-            exec(compile(src, f"{NOTEBOOK.name}[code cell {i}]", "exec"), ns)
+            # The setup cell awaits piplite in the browser (JupyterLite); compile it as IPython does.
+            code = compile(src, f"{NOTEBOOK.name}[code cell {i}]", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            result = eval(code, ns)
+            if inspect.iscoroutine(result):
+                asyncio.run(result)
         except Exception as exc:  # pragma: no cover - surfaced as the test failure
             raise AssertionError(f"notebook code cell {i} failed: {exc!r}") from exc
     plt.close("all")

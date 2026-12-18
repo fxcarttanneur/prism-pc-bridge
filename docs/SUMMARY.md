@@ -10,6 +10,7 @@
 * [3. Expense attribution (matrix step-down)](03-expense-attribution-prism17.md)
 * [4. P&C valuation: PAA LRC, discounted LIC, IFIE and Loss Component](04-pc-valuation-paa-lic.md)
 * [5. Close acceleration DAG](05-close-acceleration-dag.md)
+* [6. AI governance and control gates](06-ai-governance-controls.md)
 
 ## Results and paper
 

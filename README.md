@@ -187,6 +187,7 @@ browser or on your computer. The same pages are in [`docs/`](docs/). Nobody type
 - [Expense attribution](docs/03-expense-attribution-prism17.md): the step-down and the B65-B66 rules
 - [P&C valuation](docs/04-pc-valuation-paa-lic.md): PAA, discounted LIC, IFIE, Risk Adjustment and Loss Component
 - [Close acceleration DAG](docs/05-close-acceleration-dag.md): the order of the close and where each control sits
+- [AI governance and control gates](docs/06-ai-governance-controls.md): what the agent may and may not do
 
 **Results and paper**
 

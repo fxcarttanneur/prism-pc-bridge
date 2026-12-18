@@ -17,11 +17,10 @@ understand the close, re-perform it or challenge it.
 | Follow a GL expense into an IFRS 17.B65 / B66 bucket | [3. Expense attribution](03-expense-attribution-prism17.md) |
 | Review the PAA, LIC, IFIE, Risk Adjustment and Loss Component measurement | [4. P&C valuation](04-pc-valuation-paa-lic.md) |
 | See the order of the close and where each control gate sits | [5. Close acceleration DAG](05-close-acceleration-dag.md) |
+| Understand what the AI agent may and may not do | [6. AI governance and control gates](06-ai-governance-controls.md) |
 | See the results of the synthetic FY2026 close | [Case study results](07-q1-q4-case-study.md) |
 | Read the method, proofs and results as one paper | [White paper](white-paper.md) |
 | Re-perform a control | [Appendix B. Control assertions](appendix-b-control-assertions.md) |
-
-Chapter 6 (AI governance controls) lives with the governance workflow and is not part of these pages.
 
 ## Single source of truth
 

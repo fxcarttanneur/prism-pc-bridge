@@ -1,0 +1,4 @@
+# Keep LF line endings in every checkout, Windows included. The generator and
+# docs_figures write LF, and the audit pack hashes the input files byte for byte,
+# so a CRLF checkout would show the data as modified and change those hashes.
+* text=auto eol=lf

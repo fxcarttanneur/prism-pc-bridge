@@ -1,0 +1,30 @@
+name: CI Close Pipeline
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Generate synthetic Q1–Q4 data
+        run: python -m prism_pc.data_generator
+      - name: Dual-ledger close and CR walk (CTL-01..CTL-08)
+        run: python -m prism_pc.bridge_reconciler
+      - name: Test gates
+        run: pytest -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-pack-${{ matrix.python-version }}
+          path: outputs/

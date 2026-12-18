@@ -1,0 +1,121 @@
+# PR-gated AI governance agent (CLAUDE.md §4: deterministic core, probabilistic edge).
+#
+# After the close pipeline passes on main (or on demand), this job re-runs the deterministic close,
+# asks Claude to draft CFO Combined Ratio Walk commentary and propose cost-centre reclassifications,
+# gates the draft with prism_pc.governance_agent, and opens a pull request for a human to review.
+# It never pushes to main, never writes ledger inputs or outputs/, and fails if the draft touches
+# anything outside governance/.
+#
+# Setup: add the ANTHROPIC_API_KEY repository secret. Without it the job opens a PR with the
+# deterministic template draft instead and says so in the title. Allow Actions to open PRs under
+# Settings > Actions > General > Workflow permissions ("Allow GitHub Actions to create and approve
+# pull requests"). Optional repository variable PRISM_GOVERNANCE_MODEL overrides the model.
+
+name: AI Governance Agent
+
+on:
+  workflow_run:
+    workflows: ["CI Close Pipeline"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      offline:
+        description: "Use the deterministic template draft (no model call)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ai-governance-agent
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    # Only after a green close on main (a push, not a PR run), or when started by hand.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: ai-governance/cfo-commentary-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e ".[dev,ai]"
+
+      - name: Deterministic close (CTL-01..CTL-08 must pass first)
+        run: |
+          python -m prism_pc.data_generator
+          python -m prism_pc.bridge_reconciler
+          git diff --exit-code -- data/  # the generator must reproduce the committed inputs exactly
+
+      - name: Draft commentary (probabilistic edge)
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PRISM_GOVERNANCE_MODEL: ${{ vars.PRISM_GOVERNANCE_MODEL }}
+          FORCE_OFFLINE: ${{ inputs.offline }}
+        run: |
+          if [ "$FORCE_OFFLINE" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::No model call: writing the deterministic template draft."
+            python -m prism_pc.governance_agent --offline
+            echo "kind=template draft" >> "$GITHUB_OUTPUT"
+          else
+            python -m prism_pc.governance_agent
+            echo "kind=AI draft" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gate the draft
+        run: |
+          python -m prism_pc.governance_agent --verify
+          pytest -v
+          # Boundary check: the agent may only change files under governance/.
+          outside=$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^governance/' | grep -v '^outputs/' || true)
+          if [ -n "$outside" ]; then
+            echo "::error::Governance agent changed files outside governance/:"
+            echo "$outside"
+            exit 1
+          fi
+
+      - name: Open pull request for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ steps.draft.outputs.kind }}
+        run: |
+          if git diff --quiet -- governance/ && [ -z "$(git ls-files --others --exclude-standard governance/)" ]; then
+            echo "Draft unchanged from main; no pull request needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add governance/
+          git commit -m "governance: CFO Combined Ratio walk commentary ($KIND)"
+          git push -u origin "$BRANCH"
+          proposals=$(python -c "import json,glob; print(sum(len(json.load(open(p))) for p in glob.glob('governance/reclassification_proposals_*.json')))")
+          {
+            echo "Drafted by the AI governance agent from run ${{ github.run_id }} on main @ ${GITHUB_SHA::7}."
+            echo
+            echo "- Kind: **$KIND**. Reclassification proposals: **$proposals** (what-if only, not applied)."
+            echo "- Every figure is substituted from the audited close; the gate rejects typed numbers and unknown keys."
+            echo "- CTL-01..CTL-08, \`governance_agent --verify\` and pytest passed before this PR was opened."
+            echo
+            echo "Review the wording in \`governance/cfo_commentary_*.md\`. To change it, edit the draft JSON, run"
+            echo "\`python -m prism_pc.governance_agent --render\` and push to this branch; never edit figures in the Markdown."
+          } > /tmp/pr_body.md
+          gh pr create --base main --head "$BRANCH" \
+            --title "CFO Combined Ratio walk commentary ($KIND)" \
+            --body-file /tmp/pr_body.md

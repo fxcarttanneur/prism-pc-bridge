@@ -1,0 +1,37 @@
+{
+  "title": "Prism-PC-Bridge: dual-ledger close and Combined Ratio walk for P&C insurers (Local GAAP to IFRS 17)",
+  "upload_type": "software",
+  "description": "<p>Prism-PC-Bridge is an open-source Python pipeline that closes a Property &amp; Casualty insurer's books on the Swiss statutory (Local GAAP) basis and under the IFRS 17 Premium Allocation Approach in a single deterministic pass. It decomposes the difference between the two Combined Ratios exactly into expense boundary (B65-B66), acquisition timing, claims discounting, Risk Adjustment and Loss Component drivers, and asserts eight control gates, including multi-period profit conservation, on every close. An AI agent only drafts the commentary; a human approves it through a pull request.</p><p>The release contains the code, synthetic data generator, tests, documentation generated from the code, a browser notebook and the Q1-Q4 2026 case study. Source: <a href=\"https://github.com/fxcarttanneur/prism-pc-bridge\">github.com/fxcarttanneur/prism-pc-bridge</a>.</p>",
+  "creators": [
+    {
+      "name": "Cart-Tanneur, Francois-Xavier",
+      "affiliation": "Independent Consultant"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "IFRS 17",
+    "Premium Allocation Approach",
+    "property and casualty insurance",
+    "combined ratio",
+    "Liability for Incurred Claims",
+    "Swiss statutory accounts",
+    "financial close automation",
+    "AI governance",
+    "human-in-the-loop",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/fxcarttanneur/prism-pc-bridge",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

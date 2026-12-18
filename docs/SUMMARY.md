@@ -1,6 +1,7 @@
 # Table of contents
 
-* [Prism-PC-Bridge technical documentation](README.md)
+* [Welcome to Prism-PC-Bridge](README.md)
+* [Getting started](getting-started.md)
 
 ## Methodology
 

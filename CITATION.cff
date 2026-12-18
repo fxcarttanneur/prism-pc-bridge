@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use Prism-PC-Bridge, please cite it as below."
+type: software
+title: "Prism-PC-Bridge: dual-ledger close and Combined Ratio walk for P&C insurers (Local GAAP to IFRS 17)"
+abstract: >-
+  An open-source Python pipeline that closes a Property & Casualty insurer's books on the Swiss statutory
+  (Local GAAP) basis and under the IFRS 17 Premium Allocation Approach in a single deterministic pass, and
+  decomposes the difference between the two Combined Ratios exactly into expense boundary (B65-B66),
+  acquisition timing, claims discounting, Risk Adjustment and Loss Component drivers. Eight control gates,
+  including multi-period profit conservation, are asserted on every close, and an AI agent drafts the
+  commentary behind a human pull-request review gate.
+authors:
+  - family-names: Cart-Tanneur
+    given-names: Francois-Xavier
+    affiliation: Independent Consultant
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/fxcarttanneur/prism-pc-bridge"
+url: "https://fxcarttanneur.github.io/prism-pc-bridge/"
+keywords:
+  - IFRS 17
+  - Premium Allocation Approach
+  - property and casualty insurance
+  - combined ratio
+  - Liability for Incurred Claims
+  - Swiss statutory accounts
+  - financial close automation
+  - AI governance
+  - human-in-the-loop

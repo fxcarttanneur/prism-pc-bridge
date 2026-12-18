@@ -39,6 +39,7 @@ def _prose(text: str) -> str:
 def test_docs_exist() -> None:
     expected = {"SUMMARY.md", "README.md", "01-executive-summary.md", "02-combined-ratio-bridge-math.md",
                 "03-expense-attribution-prism17.md", "04-pc-valuation-paa-lic.md", "05-close-acceleration-dag.md",
+                "06-ai-governance-controls.md",
                 "07-q1-q4-case-study.md", "appendix-a-data-schema.md", "appendix-b-control-assertions.md",
                 "appendix-c-references.md"}
     assert expected <= {p.name for p in PAGES}

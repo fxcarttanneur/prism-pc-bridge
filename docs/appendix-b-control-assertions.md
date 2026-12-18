@@ -27,7 +27,7 @@ matrix weights. Inputs carry cents and every identity below is exact in real ari
 only residual is floating-point rounding.
 
 **Execution order.** CTL-01 to CTL-03 run inside `expense_adapter.attribute_quarter` for each ledger quarter, CTL-02
-*before* $(\mathbf{I}-\mathbf{W})$ is inverted. CTL-04 to CTL-08 run in `bridge_reconciler.run_close` after the
+*before* $$(\mathbf{I}-\mathbf{W})$$ is inverted. CTL-04 to CTL-08 run in `bridge_reconciler.run_close` after the
 valuation and the bridge. The first failing gate stops the close.
 
 **Evidence.** Every `ControlResult` (control ID, scope, pass, worst absolute difference, a human-readable detail line and
@@ -81,15 +81,15 @@ Results of the current close on the committed synthetic data:
 | **Scope / frequency** | Each ledger quarter, every close |
 | **Failure** | `TrialBalanceError` |
 
-**Assertions.** For ledger quarter $q$, with $\mathcal{E}_q$ the expense postings and $\mathcal{P}_q$ all postings:
+**Assertions.** For ledger quarter $$q$$, with $$\mathcal{E}_q$$ the expense postings and $$\mathcal{P}_q$$ all postings:
 
-1. Every $j \in \mathcal{E}_q$ has a cost centre in `COST_CENTERS` (else raised before any matrix is built).
-2. $\left|\mathbf{1}^\top \mathbf{M}\mathbf{g} - \sum_{j \in \mathcal{E}_q} \text{amount}_j\right| \le \text{TOL\_CHF}$:
+1. Every $$j \in \mathcal{E}_q$$ has a cost centre in `COST_CENTERS` (else raised before any matrix is built).
+2. $$\left|\mathbf{1}^\top \mathbf{M}\mathbf{g} - \sum_{j \in \mathcal{E}_q} \text{amount}_j\right| \le \text{TOL\_CHF}$$:
    the mapped cost-centre totals equal the raw trial balance of the expense accounts.
-3. $\left|\sum_{j \in \mathcal{P}_q, D} \text{amount}_j - \sum_{j \in \mathcal{P}_q, C} \text{amount}_j\right| \le \text{TOL\_CHF}$:
+3. $$\left|\sum_{j \in \mathcal{P}_q, D} \text{amount}_j - \sum_{j \in \mathcal{P}_q, C} \text{amount}_j\right| \le \text{TOL\_CHF}$$:
    debits equal credits.
 
-**Rationale.** Assertion 2 protects the pivot and normalisation that build $\mathbf{M}$: a posting dropped by an
+**Rationale.** Assertion 2 protects the pivot and normalisation that build $$\mathbf{M}$$: a posting dropped by an
 unmatched key, a duplicated row or a mis-normalised column changes the mapped total. Assertion 3 detects a posting that
 was altered or loaded without its counter-entry.
 
@@ -108,26 +108,26 @@ independent control total from the GL system) is outside the repository and shou
 | :-- | :-- |
 | **Objective** | The step-down is a well-defined, stable, conserving allocation before it is solved. |
 | **Function** | `controls.ctl02_step_down_matrix(W, B, quarter)` |
-| **Scope / frequency** | Each ledger quarter, every close, before $(\mathbf{I}-\mathbf{W})^{-1}$ is applied |
+| **Scope / frequency** | Each ledger quarter, every close, before $$(\mathbf{I}-\mathbf{W})^{-1}$$ is applied |
 | **Failure** | `AllocationConservationError` |
 
 **Assertions.**
 
-1. Non-negativity: $W_{ij} \ge -\text{TOL}$ and $B_{kj} \ge -\text{TOL}$.
-2. Step-down structure: $|W_{ij}| \le \text{TOL}$ for all $i \le j$ ($\mathbf{W}$ strictly lower-triangular, no reciprocal or
+1. Non-negativity: $$W_{ij} \ge -\text{TOL}$$ and $$B_{kj} \ge -\text{TOL}$$.
+2. Step-down structure: $$|W_{ij}| \le \text{TOL}$$ for all $$i \le j$$ ($$\mathbf{W}$$ strictly lower-triangular, no reciprocal or
    self allocation).
-3. Stability: $\rho(\mathbf{W}) = \max_i |\lambda_i(\mathbf{W})| < 1$, computed from the eigenvalues.
-4. Column-sum conservation: $\max_j \left|\sum_i W_{ij} + \sum_k B_{kj} - 1\right| \le \text{TOL\_RATIO}$; every pool sends out
+3. Stability: $$\rho(\mathbf{W}) = \max_i |\lambda_i(\mathbf{W})| < 1$$, computed from the eigenvalues.
+4. Column-sum conservation: $$\max_j \left|\sum_i W_{ij} + \sum_k B_{kj} - 1\right| \le \text{TOL\_RATIO}$$; every pool sends out
    exactly all of its fully loaded cost.
 
-**Rationale.** Assertion 3 guarantees that $(\mathbf{I}-\mathbf{W})$ is invertible and the Neumann series converges.
-With assertion 2 it is implied ($\rho = 0$ for a strictly triangular matrix), but it is checked
+**Rationale.** Assertion 3 guarantees that $$(\mathbf{I}-\mathbf{W})$$ is invertible and the Neumann series converges.
+With assertion 2 it is implied ($$\rho = 0$$ for a strictly triangular matrix), but it is checked
 independently so that the gate stays meaningful if a reciprocal method is ever introduced. Assertion 4 is the
 precondition of the conservation proof in chapter 3, §3.2.
 
 **Re-performance.** From `cost_center_drivers.csv`, per quarter: for each sender, divide the `step_down` and
-`classification` units by the sender's total units; arrange them into $\mathbf{W}$ (rows and columns in `COST_CENTERS`
-order) and $\mathbf{B}$ (rows in `BUCKETS` order); check the four assertions.
+`classification` units by the sender's total units; arrange them into $$\mathbf{W}$$ (rows and columns in `COST_CENTERS`
+order) and $$\mathbf{B}$$ (rows in `BUCKETS` order); check the four assertions.
 
 **Tests.** `test_ctl02_matrix_is_lower_triangular_and_stable`; negative tests `test_ctl02_rejects_circular_allocation`
 (HR allocating back to Facilities), `test_ctl02_rejects_spectral_radius_at_or_above_one` and
@@ -144,9 +144,9 @@ order) and $\mathbf{B}$ (rows in `BUCKETS` order); check the four assertions.
 
 **Assertions.**
 
-1. $\left|\mathbf{1}^\top\mathbf{e} - \mathbf{1}^\top\mathbf{g}\right| \le \text{TOL\_CHF}$: the sum over `B65_ACQ`,
+1. $$\left|\mathbf{1}^\top\mathbf{e} - \mathbf{1}^\top\mathbf{g}\right| \le \text{TOL\_CHF}$$: the sum over `B65_ACQ`,
    `B65_MAINT`, `B66_OVERHEAD` and `INVESTMENT` equals the GL expense total.
-2. $\max_k \left|\sum_{\ell} e_{k\ell} - e_k\right| \le \text{TOL\_CHF}$: for each bucket $k$, the line-of-business
+2. $$\max_k \left|\sum_{\ell} e_{k\ell} - e_k\right| \le \text{TOL\_CHF}$$: for each bucket $$k$$, the line-of-business
    allocation adds back to the bucket.
 
 **Rationale.** CTL-02 proves conservation in theory; CTL-03 checks it on the numbers actually produced, after the linear
@@ -173,14 +173,14 @@ computes, over every quarter in which the line has a positive LRC,
 
 $$v = \max_t \frac{\left|FCF^{\text{LRC}}_t - \text{LRC}_t\right|}{\text{LRC}_t}$$
 
-using the fulfilment cash flows of remaining coverage as a GMM proxy, and flags the cohort if $v$ exceeds
+using the fulfilment cash flows of remaining coverage as a GMM proxy, and flags the cohort if $$v$$ exceeds
 `PAA_LRC_VARIABILITY_THRESHOLD`.
 
 **Rationale.** Eligibility under IFRS 17.53(a) is a judgement about expected variability, not an identity, so the gate
 surfaces the evidence and routes the decision to the actuarial function instead of stopping the close.
 
 **Re-performance.** From the cohort table (`ValuationResult.cohorts`), check `coverage_months`; for any cohort above
-twelve months, recompute $v$ from `fcf_lrc` and `lrc` in the projection.
+twelve months, recompute $$v$$ from `fcf_lrc` and `lrc` in the projection.
 
 **Tests.** `test_ctl04_all_annual_cohorts_eligible`; `test_ctl04_flags_long_coverage_cohort_for_gmm_review` (Property
 coverage set to eighteen months: Property cohorts are flagged, the gate does not raise).
@@ -200,12 +200,12 @@ requires a GMM measurement outside this repository (the `Prism-CSM` scope).
 
 **Assertions.** With the notation of chapter 2:
 
-1. Discount factors: for each ledger curve and $n = 0 \dots 120$ quarters, $0 < DF_t(n) \le 1$ and $DF_t(n+1) \le DF_t(n)$.
-2. Roll-forward, every $t$: $\left|V^{\text{disc}}_{t-1} + C_t + I_t - Q_t - V^{\text{disc}}_t\right| \le \text{TOL\_CHF}$.
-3. Path to nominal ultimate, every $t$:
-   $\left|\sum_{s \le t} C_s + \sum_{s \le t} I_s + (V^{\text{nom}}_t - V^{\text{disc}}_t) - \big(\sum_{s \le t} Q_s + V^{\text{nom}}_t\big)\right| \le \text{TOL\_CHF}$.
-4. Run-off: $|V^{\text{disc}}_T| + |V^{\text{nom}}_T| \le \text{TOL\_CHF}$, so that $\sum_t C_t + \sum_t I_t = \sum_t Q_t$.
-5. Prudence ordering: $V^{\text{disc}}_t \le V^{\text{nom}}_t + \text{TOL\_CHF}$ for every $t$ (non-negative rates).
+1. Discount factors: for each ledger curve and $$n = 0 \dots 120$$ quarters, $$0 < DF_t(n) \le 1$$ and $$DF_t(n+1) \le DF_t(n)$$.
+2. Roll-forward, every $$t$$: $$\left|V^{\text{disc}}_{t-1} + C_t + I_t - Q_t - V^{\text{disc}}_t\right| \le \text{TOL\_CHF}$$.
+3. Path to nominal ultimate, every $$t$$:
+   $$\left|\sum_{s \le t} C_s + \sum_{s \le t} I_s + (V^{\text{nom}}_t - V^{\text{disc}}_t) - \big(\sum_{s \le t} Q_s + V^{\text{nom}}_t\big)\right| \le \text{TOL\_CHF}$$.
+4. Run-off: $$|V^{\text{disc}}_T| + |V^{\text{nom}}_T| \le \text{TOL\_CHF}$$, so that $$\sum_t C_t + \sum_t I_t = \sum_t Q_t$$.
+5. Prudence ordering: $$V^{\text{disc}}_t \le V^{\text{nom}}_t + \text{TOL\_CHF}$$ for every $$t$$ (non-negative rates).
 
 **Rationale.** Assertion 2 proves that the discounted reserve, incurred claims and IFIE are mutually consistent
 (IFRS 17.36, 87); assertion 3 ties the IFRS 17 view to the Local GAAP nominal view at every date, which is the
@@ -229,15 +229,15 @@ reconciliation an auditor would otherwise build by hand; assertion 4 proves the 
 
 **Assertions.** For each line:
 
-1. Measurement: $\max_t \left|LC_t - \max(0, FCF^{\text{LRC}}_t - \text{LRC}_t)\right| \le \text{TOL\_CHF}$.
+1. Measurement: $$\max_t \left|LC_t - \max(0, FCF^{\text{LRC}}_t - \text{LRC}_t)\right| \le \text{TOL\_CHF}$$.
 2. LRC roll-forward (IFRS 17.55):
-   $\left|\text{LRC}_{t-1} + G_t - R_t - (\text{IACF}_t - \text{IACF}_{t-1}) - \text{LRC}_t\right| \le \text{TOL\_CHF}$,
-   where $\text{IACF}_t - \text{IACF}_{t-1}$ is IACF paid less IACF amortised.
-3. Revenue completeness: $\left|\sum_t R_t - \sum_t G_t\right| \le \text{TOL\_CHF}$ and
-   $\left|\sum_t P_t - \sum_t G_t\right| \le \text{TOL\_CHF}$.
-4. Reversal: $|LC_T| \le \text{TOL\_CHF}$.
+   $$\left|\text{LRC}_{t-1} + G_t - R_t - (\text{IACF}_t - \text{IACF}_{t-1}) - \text{LRC}_t\right| \le \text{TOL\_CHF}$$,
+   where $$\text{IACF}_t - \text{IACF}_{t-1}$$ is IACF paid less IACF amortised.
+3. Revenue completeness: $$\left|\sum_t R_t - \sum_t G_t\right| \le \text{TOL\_CHF}$$ and
+   $$\left|\sum_t P_t - \sum_t G_t\right| \le \text{TOL\_CHF}$$.
+4. Reversal: $$|LC_T| \le \text{TOL\_CHF}$$.
 
-Each reported quarter with $LC_t > \text{TOL\_CHF}$ produces a flag that states the Loss Component, the fulfilment cash
+Each reported quarter with $$LC_t > \text{TOL\_CHF}$$ produces a flag that states the Loss Component, the fulfilment cash
 flows and the LRC.
 
 **Rationale.** Recognising a Loss Component is an outcome, not an error, so the gate records it explicitly instead of
@@ -266,8 +266,8 @@ Component and the rest of the LRC (IFRS 17.49–52); see chapter 4, §4.7.
 
 **Assertions.** For every row of the bridge:
 
-1. Ratio walk: $\left|CR^{\text{LGAAP}} + \Delta_{\text{Exp}} + \Delta_{\text{DAC}} + \Delta_{\text{Disc}} + \Delta_{\text{RA/LC}} + \varepsilon_{\text{denom}} - CR^{\text{IFRS 17}}\right| \le \text{TOL\_RATIO}$.
-2. CHF walk: $\left|\texttt{chf\_exp} + \texttt{chf\_dac} + \texttt{chf\_disc} + \texttt{chf\_ra\_lc} - \big(ISE - (L + E^{\text{LGAAP}})\big)\right| \le \text{TOL\_CHF}$.
+1. Ratio walk: $$\left|CR^{\text{LGAAP}} + \Delta_{\text{Exp}} + \Delta_{\text{DAC}} + \Delta_{\text{Disc}} + \Delta_{\text{RA/LC}} + \varepsilon_{\text{denom}} - CR^{\text{IFRS 17}}\right| \le \text{TOL\_RATIO}$$.
+2. CHF walk: $$\left|\texttt{chf\_exp} + \texttt{chf\_dac} + \texttt{chf\_disc} + \texttt{chf\_ra\_lc} - \big(ISE - (L + E^{\text{LGAAP}})\big)\right| \le \text{TOL\_CHF}$$.
 
 **Rationale.** Proposition 1 (chapter 2) proves the identity; the gate proves that the implementation computes it. The
 CHF check is independent of the denominators, so offsetting numerator and denominator errors cannot pass.
@@ -290,8 +290,8 @@ basis point).
 
 **Assertions.**
 
-1. $\left|\sum_{t=1}^{T} (P_t - L_t - E^{\text{LGAAP}}_t) - \sum_{t=1}^{T} (ISR_t + IFIE_t - E^{66}_t)\right| \le \text{TOL\_CHF}$.
-2. Every balance is nil at the horizon: $|V^{\text{disc}}_T| + |V^{\text{nom}}_T| + |RA_T| + |LC_T| + |\text{LRC}_T| + |\text{DAC}_T| + |\text{IACF}_T| \le \text{TOL\_CHF}$.
+1. $$\left|\sum_{t=1}^{T} (P_t - L_t - E^{\text{LGAAP}}_t) - \sum_{t=1}^{T} (ISR_t + IFIE_t - E^{66}_t)\right| \le \text{TOL\_CHF}$$.
+2. Every balance is nil at the horizon: $$|V^{\text{disc}}_T| + |V^{\text{nom}}_T| + |RA_T| + |LC_T| + |\text{LRC}_T| + |\text{DAC}_T| + |\text{IACF}_T| \le \text{TOL\_CHF}$$.
 
 **Rationale.** Proposition 2 (chapter 2) shows the identity holds for *any* discount curve, Risk Adjustment, revenue
 pattern or expense run-rate, provided every balance runs off. A breach therefore always means a broken accounting

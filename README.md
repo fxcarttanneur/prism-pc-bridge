@@ -180,13 +180,22 @@ If you are new, start with [Getting started](docs/getting-started.md). It takes 
 browser or on your computer. The same pages are in [`docs/`](docs/). Nobody types the figures in them:
 `src/prism_pc/docs_figures.py` renders every table from a close run, and CI fails if one is out of date.
 
+**Reference**
+
 - [Executive summary](docs/01-executive-summary.md): the problem and the approach
 - [Combined Ratio bridge mathematics](docs/02-combined-ratio-bridge-math.md): the walk and the profit conservation proof
 - [Expense attribution](docs/03-expense-attribution-prism17.md): the step-down and the B65-B66 rules
 - [P&C valuation](docs/04-pc-valuation-paa-lic.md): PAA, discounted LIC, IFIE, Risk Adjustment and Loss Component
 - [Close acceleration DAG](docs/05-close-acceleration-dag.md): the order of the close and where each control sits
-- [Q1-Q4 case study](docs/07-q1-q4-case-study.md): the results of the synthetic FY2026 close
-- Appendices: [data schema](docs/appendix-a-data-schema.md), [control assertions](docs/appendix-b-control-assertions.md),
+
+**Results and paper**
+
+- [Case study results](docs/07-q1-q4-case-study.md): the results of the synthetic FY2026 close
+- [White paper](docs/white-paper.md): the method, the proofs and the results as one paper
+
+**Appendices**
+
+- [Data schema](docs/appendix-a-data-schema.md), [control assertions](docs/appendix-b-control-assertions.md),
   [references](docs/appendix-c-references.md)
 
 ## Roadmap

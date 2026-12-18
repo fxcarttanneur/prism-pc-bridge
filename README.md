@@ -88,13 +88,15 @@ prism-pc-bridge/
 │   ├── bridge_reconciler.py             # Computes exact waterfall walk: CR_LGAAP -> CR_IFRS17
 │   ├── controls.py                      # Automated penny-exact tie-outs & spectral stability assertions
 │   ├── audit_pack.py                    # Generates reproducible Markdown/JSON close Audit Pack
+│   ├── docs_figures.py                  # Renders every figure in docs/ from a close run (--check in CI)
 │   └── governance_agent.py              # Fact-pack-grounded CFO commentary draft + gated reclassification what-ifs
 ├── notebooks/
 │   └── 01_pc_combined_ratio_walk.ipynb  # Zero-install JupyterLite interactive walkthrough
 ├── tests/
 │   ├── test_controls.py                 # Unit tests for CTL-01 through CTL-08
 │   ├── test_bridge_conservation.py      # Verifies exact multi-period profit conservation
-│   └── test_governance_agent.py         # AI governance gate: no typed figures, proposals re-run through CTL-01..03
+│   ├── test_governance_agent.py         # AI governance gate: no typed figures, proposals re-run through CTL-01..03
+│   └── test_docs.py                     # docs/ figures current with the code; no typed figures in prose
 ├── pyproject.toml
 └── README.md
 ```

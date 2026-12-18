@@ -2,10 +2,9 @@
 
 ## 1.1 The problem: two ledgers, one business
 
-A Swiss P&C insurer that reports under both the Swiss statutory framework and IFRS 17 steers its business on the Local
-GAAP Combined Ratio, while its group or investors read the IFRS 17 insurance service result. The two numbers measure the
-same contracts, the same claims and the same cost base, yet they differ every quarter, for reasons that are individually
-well understood:
+A Swiss P&C insurer that reports under both the Swiss statutory rules and IFRS 17 usually steers the business on the
+Local GAAP Combined Ratio, while its group or investors read the IFRS 17 insurance service result. Both numbers cover the
+same contracts, claims and costs, but they differ every quarter. Each reason is well understood on its own:
 
 1. **Expense boundary.** Local GAAP charges every underwriting, claims and administrative expense to the Combined Ratio.
    IFRS 17 keeps only directly attributable cash flows inside the contract boundary (IFRS 17.B65) and presents
@@ -22,14 +21,14 @@ well understood:
    of release of risk when that differs significantly from the passage of time (IFRS 17.B126), which moves the
    denominator of the ratio.
 
-In a typical close each of these effects is computed in a different spreadsheet by a different team, and the walk from
-one Combined Ratio to the other is reconstructed forensically after both ledgers have closed. That reconstruction is the
-bottleneck the README describes: several days of reconciliation after the figures are otherwise final.
+In a typical close, different teams compute these effects in different spreadsheets. Once both ledgers have closed,
+someone rebuilds the walk from one Combined Ratio to the other. That takes several days after the figures are otherwise
+final.
 
-## 1.2 The approach: reconciliation as a by-product
+## 1.2 The approach: reconcile during the close
 
-`prism-pc-bridge` computes both ledgers from the same inputs in a single deterministic pass, so the walk is not
-reconstructed after the fact: it is an identity that holds by construction and is asserted by a control gate.
+`prism-pc-bridge` computes both ledgers from the same inputs in one run. The walk between them is an identity that holds
+by construction, and a control gate checks it, so nobody has to rebuild it afterwards.
 
 ```text
 GL postings ─┐
@@ -41,22 +40,22 @@ Yield curves ┘   (pattern, CoV)                    │   t = 1 … HORIZON    
                                                    └─► Multi-period invariance (CTL-08)
 ```
 
-Three properties make the output auditable:
+An auditor can rely on the output for three reasons:
 
-* **Exact additive bridge.** The spread between the two Combined Ratios decomposes into four drivers plus a denominator
-  term with no residual (chapter 2). CTL-07 checks the identity for every line, quarter and the full year within
-  a ratio tolerance of `1e-6`, and checks the CHF numerator walk to `1e-6` CHF.
-* **Conservation.** The step-down allocates every franc of GL expense to exactly one IFRS 17 bucket (CTL-01, CTL-03), and
-  over the full run-off of the book, cumulative profit is identical under both ledgers (CTL-08). Differences are timing
-  and presentation, never creation or loss of profit.
-* **Determinism.** The synthetic data are generated from a single seed, the inputs are hashed into the audit pack, and the
-  same inputs always produce byte-identical outputs. Any reviewer can re-perform the close with three commands.
+* **The walk adds up exactly.** The gap between the two Combined Ratios splits into four drivers and a denominator term,
+  with nothing left over (chapter 2). CTL-07 checks this for every line, every quarter and the full year to a ratio
+  tolerance of `1e-6`, and checks the CHF amounts to `1e-6` CHF.
+* **Nothing is created or lost.** The step-down puts every franc of GL expense into exactly one IFRS 17 bucket (CTL-01,
+  CTL-03). Over the full run-off, total profit is the same under both ledgers (CTL-08). The differences are about timing
+  and presentation only.
+* **The same inputs give the same outputs.** The synthetic data come from a single seed, the audit pack records a hash of
+  every input, and a rerun produces byte-identical results. A reviewer can re-perform the close with three commands.
 
 ## 1.3 What the synthetic FY2026 close shows
 
-The repository models a Swiss P&C insurer with three lines of business: a medium-tail Motor Liability book, a short-tail
-Property book that elects to expense IACF, and a long-tail Commercial Liability book that is hit by a cost-centre
-inflation shock in Q3 and a yield-curve drop in Q4 (chapter 7). The full-year walk by line of business is:
+The repository models a Swiss P&C insurer with three lines of business. Motor Liability has a medium tail. Property has
+a short tail and expenses its acquisition cash flows when incurred. Commercial Liability has a long tail and is hit by a
+cost-centre shock in Q3 and a fall in the yield curve in Q4 (chapter 7). The full-year walk by line is:
 
 <!-- BEGIN GENERATED: fy-walk-by-lob -->
 | FY2026 | Motor Liability | Property | Commercial Liability | Portfolio |
@@ -71,17 +70,16 @@ inflation shock in Q3 and a yield-curve drop in Q4 (chapter 7). The full-year wa
 | Spread ΔCR, bp | -262.4 | -160.1 | -188.8 | -210.9 |
 <!-- END GENERATED: fy-walk-by-lob -->
 
-Reading across the portfolio column:
+How to read the portfolio column:
 
-* **Δ Exp** is the largest and most stable driver: the B66 non-attributable overhead that Local GAAP charges to the
-  Combined Ratio and IFRS 17 does not. It is the same order of magnitude in every line because overhead is allocated on
-  premium.
-* **Δ Disc** is driven by the length of the tail: largest for Commercial Liability, smallest for Property.
-* **Δ RA/LC** is where the shocks show. Commercial Liability becomes onerous after the Q3 cost shock, and the Q4 rate drop
-  increases the present value of its remaining-coverage cash flows further; the Loss Component is recognised in
-  insurance service expenses and reversed in run-off.
-* **ε denom** is material quarter by quarter for Property, whose risk is seasonal, but almost nets out over the full year
-  because every annual cohort releases one full year of risk.
+* **Δ Exp** is the largest and steadiest driver. It is the B66 overhead that Local GAAP charges to the Combined Ratio and
+  IFRS 17 leaves out. It is about the same size in every line because overhead is allocated on premium.
+* **Δ Disc** grows with the length of the tail. It is largest for Commercial Liability and smallest for Property.
+* **Δ RA/LC** is where the shocks show. Commercial Liability becomes onerous after the Q3 cost shock, and the Q4 fall in
+  rates raises the present value of its remaining cash flows further. The Loss Component goes through insurance service
+  expenses and is reversed during run-off.
+* **ε denom** matters quarter by quarter for Property, whose risk is seasonal. Over the full year it almost nets out,
+  because each annual cohort releases one full year of risk.
 
 Every control gate passed:
 
@@ -99,16 +97,16 @@ Every control gate passed:
 | **All** |  | **79/79** | **2** |
 <!-- END GENERATED: control-summary -->
 
-The two CTL-06 flags are not failures: they are the Commercial Liability Loss Component, which the control records
-explicitly so that it is visible in the audit pack (Appendix B).
+The two CTL-06 flags are not failures. They mark the Commercial Liability Loss Component, which the control records so
+that it shows in the audit pack (Appendix B).
 
 ## 1.4 Scope and limits
 
-* **P&C only.** The repository implements the PAA (IFRS 17.53–59) with a discounted LIC. General Measurement Model
-  mechanics (CSM, coverage units, unlocking) are out of scope; CTL-04 flags any cohort that would need them.
+* **P&C only.** The repository implements the PAA (IFRS 17.53–59) with a discounted LIC. It does not cover the General
+  Measurement Model (CSM, coverage units, unlocking). CTL-04 flags any cohort that would need it.
 * **Gross of reinsurance.** Reinsurance contracts held are not modelled.
-* **One group per line and annual cohort.** Groups are the line of business by quarter of writing; the onerous test is
-  performed at line level, which is the level at which the PAA presumption of IFRS 17.18 is challenged in the case study.
-* **Synthetic data.** All figures come from a generated insurer. They illustrate the mechanics and the controls; they are
-  not market benchmarks. The README's close-calendar compression (from a manual multi-day reconciliation to an automated
-  workflow) is a design objective, discussed in chapter 5; it is not measured in this repository.
+* **One group per line and annual cohort.** Groups are the line of business by quarter of writing. The onerous test
+  runs at line level, which is where the case study challenges the PAA presumption of IFRS 17.18.
+* **Synthetic data.** All figures come from a generated insurer. They show how the method and the controls work and are
+  not market benchmarks. The shorter close calendar mentioned in the README is a design goal, discussed in chapter 5.
+  This repository does not measure it.

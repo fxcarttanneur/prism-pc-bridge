@@ -1,8 +1,8 @@
 # Appendix B. Control assertions CTL-01 to CTL-08
 
 This appendix is the formal specification of the eight automated control gates in `src/prism_pc/controls.py`. It is
-written so that a reviewer can (i) understand what each gate asserts and why, (ii) find the code and the tests that
-implement it, and (iii) re-perform it independently from the published outputs.
+written so that a reviewer can see what each gate checks and why, find the code and tests behind it, and re-run it
+from the published outputs.
 
 ## B.1 Control framework
 
@@ -23,8 +23,8 @@ ID, for example `[CTL-07] COMLIAB 2026Q3: CR walk off by …`.
 | `BridgeTieOutError` | CTL-07, CTL-08 |
 
 **Tolerances** (`src/prism_pc/assumptions.py`). `TOL_CHF = 1e-6` for amounts in CHF and `TOL_RATIO = 1e-6` for ratios and
-matrix weights. Inputs carry cents; every identity below is exact in real arithmetic, so a pass means the residual is
-floating-point rounding only.
+matrix weights. Inputs carry cents and every identity below is exact in real arithmetic. A pass therefore means the
+only residual is floating-point rounding.
 
 **Execution order.** CTL-01 to CTL-03 run inside `expense_adapter.attribute_quarter` for each ledger quarter, CTL-02
 *before* $(\mathbf{I}-\mathbf{W})$ is inverted. CTL-04 to CTL-08 run in `bridge_reconciler.run_close` after the
@@ -72,8 +72,6 @@ Results of the current close on the committed synthetic data:
 | CTL-06 | COMLIAB 2026Q4 | 22,847.6 | 21,971.3 | 876.3 |
 <!-- END GENERATED: control-flags -->
 
----
-
 ## CTL-01 GL ingestion
 
 | | |
@@ -103,8 +101,6 @@ same rows by `cost_center` and sum; compare. Sum debits and credits of all rows 
 
 **Limitations.** The gate checks internal consistency of the extract. Completeness against the source ledger (an
 independent control total from the GL system) is outside the repository and should be added when real extracts are used.
-
----
 
 ## CTL-02 Step-down matrix
 
@@ -137,8 +133,6 @@ order) and $\mathbf{B}$ (rows in `BUCKETS` order); check the four assertions.
 (HR allocating back to Facilities), `test_ctl02_rejects_spectral_radius_at_or_above_one` and
 `test_ctl02_rejects_leaking_column` (one classification weight reduced by one percentage point).
 
----
-
 ## CTL-03 Expense attribution
 
 | | |
@@ -163,8 +157,6 @@ total of the quarter from the GL.
 
 **Tests.** `test_ctl03_buckets_conserve_gl_expense`; negative test `test_ctl03_rejects_leakage` (one franc removed from
 the investment bucket).
-
----
 
 ## CTL-04 PAA eligibility
 
@@ -197,8 +189,6 @@ coverage set to eighteen months: Property cohorts are flagged, the gate does not
 The proxy is computed on the line's projection, not cohort by cohort, and it is a proxy: a cohort that is flagged
 requires a GMM measurement outside this repository (the `Prism-CSM` scope).
 
----
-
 ## CTL-05 LIC discounting
 
 | | |
@@ -227,8 +217,6 @@ reconciliation an auditor would otherwise build by hand; assertion 4 proves the 
 **Tests.** `test_ctl05_discounted_lic_plus_ifie_equals_nominal_ultimate`; negative test `test_ctl05_rejects_broken_lic`
 (Commercial Liability discounted LIC moved by one franc at the last ledger quarter);
 `test_mack_reproduces_taylor_ashe_benchmark` validates the reserving engine that feeds the gate.
-
----
 
 ## CTL-06 Loss Component
 
@@ -267,8 +255,6 @@ negative test `test_ctl06_rejects_misstated_loss_component`.
 (IFRS 17.16). Subsequent changes are re-measured each quarter rather than allocated systematically between the Loss
 Component and the rest of the LRC (IFRS 17.49–52); see chapter 4, §4.7.
 
----
-
 ## CTL-07 Waterfall bridge
 
 | | |
@@ -292,8 +278,6 @@ principles, recompute each driver from `dual_ledger_projection.csv` with the for
 
 **Tests.** `test_ctl07_bridge_walks_exactly`; negative test `test_ctl07_rejects_broken_step` (one step moved by one
 basis point).
-
----
 
 ## CTL-08 Multi-period invariance
 
@@ -320,8 +304,6 @@ rows; check the closing balances of the last row.
 expected total), `test_reporting_year_differs_but_run_off_converges` (the identity is not trivial within a year),
 `test_conservation_survives_curve_shocks` (re-valuation under parallel curve shifts), and negative test
 `test_ctl08_rejects_non_invariant_profit`.
-
----
 
 ## B.3 Change control
 

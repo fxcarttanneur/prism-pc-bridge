@@ -1,14 +1,14 @@
 # Getting started
 
-This page takes you from nothing to an audited dual-ledger close of the synthetic Swiss P&C insurer: both Combined
-Ratios, the walk between them and the Audit Pack. Pick the browser route to look around without installing anything, or
-the local route to run the full pipeline, the tests and the documentation checks.
+This page gets you to a first audited close of the synthetic Swiss P&C insurer: both Combined Ratios, the walk between
+them and the Audit Pack. Use the browser to look around without installing anything. Run it locally if you want the
+full pipeline, the tests and the documentation checks.
 
 ## Option 1: run it in your browser
 
 [**Open the notebook**](https://fxcarttanneur.github.io/prism-pc-bridge/lab/index.html?path=01_pc_combined_ratio_walk.ipynb).
-Python runs inside the page (JupyterLite and Pyodide), so nothing is installed and no data leaves your browser. Run the
-cells in order with **Shift + Enter**; the first cell takes a few seconds while Python loads.
+Python runs inside the web page (JupyterLite and Pyodide). You install nothing, and no data leaves your browser. Run
+the cells in order with **Shift + Enter**. The first cell takes a few seconds while Python loads.
 
 | Notebook | What it shows |
 |---|---|
@@ -40,10 +40,10 @@ columns are described in [Appendix A](appendix-a-data-schema.md).
 python -m prism_pc.bridge_reconciler
 ```
 
-The run ingests the ledger, allocates every expense with the step-down matrix, values both ledgers over the full run-off
-and computes the walk from the Local GAAP to the IFRS 17 Combined Ratio. It takes about a second and prints the walk and
-the result of every control gate. If an accounting identity breaks, the run stops with a named exception
-(`TrialBalanceError`, `AllocationConservationError`, `ValuationTieOutError`, `BridgeTieOutError`) instead of producing
+The run reads the ledger, allocates every expense with the step-down matrix, values both ledgers until the last claim
+is paid and computes the walk from the Local GAAP to the IFRS 17 Combined Ratio. It takes about a second and prints the
+walk and the result of each control gate. If an accounting identity breaks, the run stops with a named error
+(`TrialBalanceError`, `AllocationConservationError`, `ValuationTieOutError`, `BridgeTieOutError`) and produces no
 figures.
 
 The results go to `outputs/`:
@@ -60,8 +60,8 @@ The results go to `outputs/`:
 pytest
 ```
 
-The suite re-performs the eight control gates, proves multi-period profit conservation, executes the notebook and checks
-that every figure in these pages is current with the code.
+The tests re-perform the eight control gates, check that profit is conserved over the full run-off, run the notebook
+and check that every figure in these pages matches the code.
 
 ### 4. Open the notebook locally
 

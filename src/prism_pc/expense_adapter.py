@@ -9,7 +9,7 @@
   B66 non-attributable overhead and investment expenses (IFRS 17.B65–B66).
 
 Stability (spectral radius ρ(W) < 1) and column-sum conservation are asserted by CTL-02 *before*
-(I - W) is inverted (CLAUDE.md §2).
+(I - W) is inverted.
 """
 
 from __future__ import annotations

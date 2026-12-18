@@ -5,3 +5,4 @@ outputs/
 *.md.txt
 prompts.txt
 .venv/
+CLAUDE.md

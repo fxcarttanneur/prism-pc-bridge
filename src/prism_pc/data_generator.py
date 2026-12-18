@@ -8,7 +8,7 @@ Run ``python -m prism_pc.data_generator [--out data/synthetic]`` to (re)write:
 * ``snb_yield_curves.csv``    – CHF risk-free spot curves plus illiquidity adjustment.
 
 Every random draw comes from ``np.random.default_rng(SEED)`` in a fixed order, so the output
-is byte-for-byte reproducible (CLAUDE.md §2).
+is byte-for-byte reproducible.
 """
 
 from __future__ import annotations

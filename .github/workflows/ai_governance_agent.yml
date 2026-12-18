@@ -1,15 +1,17 @@
 # PR-gated AI governance agent (deterministic core, probabilistic edge).
 #
-# After the close pipeline passes on main (or on demand), this job re-runs the deterministic close,
-# asks Claude to draft CFO Combined Ratio Walk commentary and propose cost-centre reclassifications,
-# gates the draft with prism_pc.governance_agent, and opens a pull request for a human to review.
-# It never pushes to main, never writes ledger inputs or outputs/, and fails if the draft touches
-# anything outside governance/.
+# The usual way to draft is locally: `python -m prism_pc.governance_agent` drafts through the Claude Code
+# CLI with your own Claude sign-in (no API key, no API credits), then you commit governance/ on a branch
+# and open a PR. CI checks the committed draft on every push (pytest runs `--verify`).
 #
-# Setup: add the ANTHROPIC_API_KEY repository secret. Without it the job opens a PR with the
-# deterministic template draft instead and says so in the title. Allow Actions to open PRs under
-# Settings > Actions > General > Workflow permissions ("Allow GitHub Actions to create and approve
-# pull requests"). Optional repository variable PRISM_GOVERNANCE_MODEL overrides the model.
+# This workflow is the CI path. It re-runs the deterministic close, drafts, gates the draft and opens a
+# pull request for a human to review. It never pushes to main, never writes ledger inputs or outputs/,
+# and fails if the draft touches anything outside governance/.
+#   - Started by hand: choose engine "offline" (template, free) or "api" (paid Claude API).
+#   - After each green close on main: runs only if the repository variable PRISM_GOVERNANCE_ENGINE is
+#     "api" (paid; needs the ANTHROPIC_API_KEY secret). Otherwise it is skipped, so it costs nothing.
+# Opening PRs needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull
+# requests". Optional repository variable PRISM_GOVERNANCE_MODEL overrides the API model.
 
 name: AI Governance Agent
 
@@ -20,10 +22,11 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      offline:
-        description: "Use the deterministic template draft (no model call)"
-        type: boolean
-        default: false
+      engine:
+        description: "offline = template draft, free; api = paid Claude API (needs ANTHROPIC_API_KEY)"
+        type: choice
+        options: [offline, api]
+        default: offline
 
 permissions:
   contents: write
@@ -35,10 +38,11 @@ concurrency:
 
 jobs:
   draft:
-    # Only after a green close on main (a push, not a PR run), or when started by hand.
+    # By hand, or after a green close on main (a push, not a PR run) when the paid API is opted in.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (vars.PRISM_GOVERNANCE_ENGINE == 'api' &&
+       github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -67,16 +71,23 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PRISM_GOVERNANCE_MODEL: ${{ vars.PRISM_GOVERNANCE_MODEL }}
-          FORCE_OFFLINE: ${{ inputs.offline }}
+          ENGINE: ${{ inputs.engine || vars.PRISM_GOVERNANCE_ENGINE || 'offline' }}
         run: |
-          if [ "$FORCE_OFFLINE" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::warning::No model call: writing the deterministic template draft."
-            python -m prism_pc.governance_agent --offline
-            echo "kind=template draft" >> "$GITHUB_OUTPUT"
-          else
-            python -m prism_pc.governance_agent
-            echo "kind=AI draft" >> "$GITHUB_OUTPUT"
-          fi
+          case "$ENGINE" in
+            api)
+              if [ -z "$ANTHROPIC_API_KEY" ]; then
+                echo "::error::Engine 'api' needs the ANTHROPIC_API_KEY secret (and API credits)."
+                exit 1
+              fi
+              python -m prism_pc.governance_agent --engine api
+              echo "kind=AI draft" >> "$GITHUB_OUTPUT" ;;
+            offline)
+              python -m prism_pc.governance_agent --engine offline
+              echo "kind=template draft" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::Unknown engine '$ENGINE' (use offline or api)."
+              exit 1 ;;
+          esac
 
       - name: Gate the draft
         run: |

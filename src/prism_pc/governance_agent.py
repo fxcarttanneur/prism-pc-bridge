@@ -17,14 +17,19 @@ The language model never produces a financial figure. The pipeline is:
    gate the proposal and the IFRS 17 bucket shift is computed by code, not by the model. Ledger inputs
    and ``outputs/`` are never written.
 
-The agent writes only under ``governance/``; ``.github/workflows/ai_governance_agent.yml`` opens the
-result as a pull request for a human to review and merge. ``--verify`` re-renders a committed draft
+The agent writes only under ``governance/``. Run locally, it drafts through the Claude Code CLI with the
+user's own Claude sign-in, so no API credits are needed; commit the result on a branch and open a pull
+request. ``.github/workflows/ai_governance_agent.yml`` does the same in CI when started by hand, and uses
+the paid API only when opted in. ``--verify`` re-renders a committed draft
 from a fresh close and fails if any figure no longer matches, which pytest also runs on every push.
 
 Usage::
 
-    python -m prism_pc.governance_agent              # draft with Claude (needs ANTHROPIC_API_KEY)
-    python -m prism_pc.governance_agent --offline    # deterministic template draft, no network
+    python -m prism_pc.governance_agent              # local Claude Code (your Claude sign-in) if installed,
+                                                     # otherwise the deterministic template draft
+    python -m prism_pc.governance_agent --engine claude-code   # require Claude Code, no API key or credits
+    python -m prism_pc.governance_agent --engine api           # paid Claude API (ANTHROPIC_API_KEY)
+    python -m prism_pc.governance_agent --offline    # deterministic template draft, no model
     python -m prism_pc.governance_agent --verify     # check a committed draft against a fresh close
     python -m prism_pc.governance_agent --render     # re-render after editing the draft JSON by hand
 """
@@ -35,7 +40,10 @@ import argparse
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
@@ -318,31 +326,23 @@ def render_markdown(draft: dict[str, Any], facts: dict[str, Fact], what_ifs: lis
     return "\n".join(md) + "\n"
 
 
-def call_claude(prompt: str, model: str, max_attempts: int = 2,
-                validate: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
-    """Request a structured draft; on a gate failure, ask once more with the errors fed back."""
-    import anthropic  # optional dependency: `pip install -e ".[ai]"`
+class DraftEngineError(CommentaryGroundingError):
+    """The drafting engine (Claude Code CLI or API) failed to return a usable draft."""
 
-    client = anthropic.Anthropic()
-    messages: list[dict[str, Any]] = [{"role": "user", "content": prompt}]
+
+def _retry_prompt(prompt: str, draft: dict[str, Any], error: Exception) -> str:
+    return (f"{prompt}\n\nYour previous draft was:\n{json.dumps(draft, ensure_ascii=False)}\n\n"
+            f"It failed the deterministic gate: {error}. Return a corrected draft.")
+
+
+def draft_with_gate(request: Callable[[str], dict[str, Any]], prompt: str,
+                    validate: Callable[[dict[str, Any]], None] | None = None,
+                    max_attempts: int = 2) -> dict[str, Any]:
+    """Ask an engine for a draft; on a gate failure, ask again with the errors fed back."""
+    current = prompt
     last_error: Exception | None = None
     for _ in range(max_attempts):
-        with client.beta.messages.stream(
-            model=model,
-            max_tokens=32000,
-            system=SYSTEM_PROMPT,
-            messages=messages,
-            output_config={"effort": "high", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-        ) as stream:
-            response = stream.get_final_message()
-        if response.stop_reason == "refusal":
-            raise CommentaryGroundingError("the model declined to draft the commentary")
-        if response.stop_reason == "max_tokens":
-            raise CommentaryGroundingError("the draft was cut off at max_tokens")
-        text = next(b.text for b in response.content if b.type == "text")
-        draft = json.loads(text)
+        draft = request(current)
         if validate is None:
             return draft
         try:
@@ -350,11 +350,108 @@ def call_claude(prompt: str, model: str, max_attempts: int = 2,
             return draft
         except (CommentaryGroundingError, ReclassificationProposalError) as exc:
             last_error = exc
-            messages += [{"role": "assistant", "content": response.content},
-                         {"role": "user", "content": f"The draft failed the deterministic gate: {exc}. "
-                                                     "Return a corrected draft."}]
+            current = _retry_prompt(prompt, draft, exc)
     assert last_error is not None
     raise last_error
+
+
+def request_api(prompt: str, model: str) -> dict[str, Any]:
+    """One structured draft from the Claude API (paid, needs ANTHROPIC_API_KEY and ``pip install -e ".[ai]"``)."""
+    import anthropic
+
+    client = anthropic.Anthropic()
+    with client.beta.messages.stream(
+        model=model,
+        max_tokens=32000,
+        system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": prompt}],
+        output_config={"effort": "high", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+    ) as stream:
+        response = stream.get_final_message()
+    if response.stop_reason == "refusal":
+        raise DraftEngineError("the model declined to draft the commentary")
+    if response.stop_reason == "max_tokens":
+        raise DraftEngineError("the draft was cut off at max_tokens")
+    return json.loads(next(b.text for b in response.content if b.type == "text"))
+
+
+def claude_code_path() -> str | None:
+    """Full path of the local Claude Code CLI, if installed: on PATH, or in the native installer's default
+    folder (``~/.local/bin``), which Windows does not always add to PATH."""
+    found = shutil.which("claude")
+    if found:
+        return found
+    for name in ("claude.exe", "claude"):
+        candidate = Path.home() / ".local" / "bin" / name
+        if candidate.is_file():
+            return str(candidate)
+    return None
+
+
+def request_claude_code(prompt: str, model: str | None = None, timeout_s: int = 900) -> dict[str, Any]:
+    """One structured draft from the local Claude Code CLI in print mode.
+
+    Uses whatever Claude Code is signed in with, typically the user's Claude subscription, so no API key or
+    API credits are needed. All built-in tools are switched off: the model only reads the prompt and returns
+    JSON matching :data:`DRAFT_SCHEMA`. The prompt goes through stdin and the system prompt through a file,
+    so nothing multi-line passes through Windows command-line quoting.
+    """
+    exe = claude_code_path()
+    if exe is None:
+        raise DraftEngineError("Claude Code CLI not found on PATH: install it and sign in, or use --engine offline")
+    # Windows can keep the folder locked for a moment after the CLI exits: don't fail on cleanup.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        system_file = Path(tmp) / "system_prompt.txt"
+        system_file.write_text(SYSTEM_PROMPT, encoding="utf-8")
+        cmd = [exe, "-p", "--output-format", "json", "--tools", "", "--system-prompt-file", str(system_file),
+               "--json-schema", json.dumps(DRAFT_SCHEMA, separators=(",", ":"))]
+        if model:
+            cmd += ["--model", model]
+        try:
+            proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                                  timeout=timeout_s, cwd=tmp, check=False)
+        except subprocess.TimeoutExpired as exc:
+            raise DraftEngineError(f"Claude Code did not answer within {timeout_s} s") from exc
+    try:
+        envelope = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        detail = (proc.stderr or proc.stdout).strip()[-500:]
+        raise DraftEngineError(f"Claude Code exited with code {proc.returncode}: {detail}") from exc
+    if envelope.get("is_error") or proc.returncode != 0:
+        detail = str(envelope.get("result", ""))[:500]
+        hint = (f" (sign the CLI in once: run `{exe}` in a terminal and type /login)"
+                if "log" in detail.lower() and "in" in detail.lower() else "")
+        raise DraftEngineError(f"Claude Code reported an error: {detail}{hint}")
+    structured = envelope.get("structured_output")
+    if isinstance(structured, dict):
+        return structured
+    text = str(envelope.get("result", "")).strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise DraftEngineError("Claude Code did not return a JSON draft") from exc
+
+
+def call_claude(prompt: str, model: str, max_attempts: int = 2,
+                validate: Callable[[dict[str, Any]], None] | None = None) -> dict[str, Any]:
+    """Draft through the Claude API with the gate retry (kept for callers of the first release)."""
+    return draft_with_gate(lambda p: request_api(p, model), prompt, validate, max_attempts)
+
+
+ENGINES: tuple[str, ...] = ("auto", "claude-code", "api", "offline")
+
+
+def resolve_engine(engine: str) -> str:
+    """``auto`` picks the local Claude Code CLI when it is installed, else the offline template. The paid
+    API is used only when asked for by name."""
+    if engine not in ENGINES:
+        raise ValueError(f"unknown engine {engine!r}; choose one of {', '.join(ENGINES)}")
+    if engine == "auto":
+        return "claude-code" if claude_code_path() else "offline"
+    return engine
 
 
 def produce(result: CloseResult, draft: dict[str, Any], source: str) -> tuple[str, list[dict[str, Any]]]:
@@ -405,9 +502,14 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Draft CFO Combined Ratio Walk commentary for PR review.")
     parser.add_argument("--data", default=str(DEFAULT_OUT), help="input directory (default: data/synthetic)")
     parser.add_argument("--out", default=str(DEFAULT_GOVERNANCE_DIR), help="output directory (default: governance)")
-    parser.add_argument("--model", default=os.environ.get("PRISM_GOVERNANCE_MODEL", DEFAULT_MODEL))
+    parser.add_argument("--engine", choices=ENGINES, default=os.environ.get("PRISM_GOVERNANCE_ENGINE") or "auto",
+                        help="auto (default): local Claude Code if installed, else the offline template; "
+                             "claude-code: your Claude Code sign-in (subscription), no API key; "
+                             "api: paid Claude API (ANTHROPIC_API_KEY); offline: template, no model")
+    parser.add_argument("--model", default=os.environ.get("PRISM_GOVERNANCE_MODEL") or None,
+                        help=f"model override (API default: {DEFAULT_MODEL}; Claude Code default: your CLI setting)")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--offline", action="store_true", help="deterministic template draft, no model call")
+    mode.add_argument("--offline", action="store_true", help="same as --engine offline")
     mode.add_argument("--verify", action="store_true", help="check the committed draft against a fresh close")
     mode.add_argument("--render", action="store_true", help="re-render a hand-edited draft JSON (no model call)")
     args = parser.parse_args(argv)
@@ -425,13 +527,21 @@ def main(argv: list[str] | None = None) -> None:
         source = draft.pop("source", "unknown")
         if not source.endswith(", edited by hand"):
             source += ", edited by hand"
-    elif args.offline:
-        draft, source = offline_draft(), "offline template"
     else:
+        engine = "offline" if args.offline else resolve_engine(args.engine)
         facts = build_facts(result)
-        draft = call_claude(build_prompt(result, facts), args.model,
-                            validate=lambda d: validate_draft(d, facts, result))
-        source = f"model {args.model}"
+        validate = lambda d: validate_draft(d, facts, result)  # noqa: E731
+        if engine == "offline":
+            draft, source = offline_draft(), "offline template"
+        elif engine == "claude-code":
+            print("Drafting with the local Claude Code CLI (your Claude sign-in; no API credits)...")
+            draft = draft_with_gate(lambda p: request_claude_code(p, args.model), build_prompt(result, facts),
+                                    validate)
+            source = "Claude Code" + (f", model {args.model}" if args.model else "")
+        else:
+            model = args.model or DEFAULT_MODEL
+            draft = draft_with_gate(lambda p: request_api(p, model), build_prompt(result, facts), validate)
+            source = f"Claude API, model {model}"
     markdown, what_ifs = produce(result, draft, source)
     paths = write_outputs(out, draft, markdown, what_ifs, source)
     print(f"Draft ({source}) written: {paths['markdown']}, {len(what_ifs)} reclassification proposal(s).")

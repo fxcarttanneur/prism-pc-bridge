@@ -1,0 +1,661 @@
+posting_id,quarter,period_end,account,account_name,account_class,dc,amount_chf,cost_center,lob,accident_period,memo
+GL000001,2025Q1,2025-03-31,1020,Bank,cash,D,149858133.08,,,,net cash settlement
+GL000002,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,9350460.38,,COMLIAB,,bordereau 1
+GL000003,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,21369362.94,,COMLIAB,,bordereau 2
+GL000004,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,13397823.74,,COMLIAB,,bordereau 3
+GL000005,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,31849702.06,,MOTOR,,bordereau 1
+GL000006,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,29089798.06,,MOTOR,,bordereau 2
+GL000007,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,25335009.68,,MOTOR,,bordereau 3
+GL000008,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,16336930.88,,PROPERTY,,bordereau 1
+GL000009,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,18729467.85,,PROPERTY,,bordereau 2
+GL000010,2025Q1,2025-03-31,3000,Gross written premiums,premium,C,17874777.74,,PROPERTY,,bordereau 3
+GL000011,2025Q1,2025-03-31,4000,Claims paid,claims,D,198980.86,,COMLIAB,2025Q1,
+GL000012,2025Q1,2025-03-31,4000,Claims paid,claims,D,1450923.75,,MOTOR,2025Q1,
+GL000013,2025Q1,2025-03-31,4000,Claims paid,claims,D,1338789.80,,PROPERTY,2025Q1,
+GL000014,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,483722.32,ACTUARIAL,,,
+GL000015,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,1330254.33,CLAIMS,,,
+GL000016,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,265630.89,CORPORATE,,,
+GL000017,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,519885.31,DISTRIBUTION,,,
+GL000018,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,151062.11,FACILITIES,,,
+GL000019,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,331235.08,HR,,,
+GL000020,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,253346.32,INVESTMENTS,,,
+GL000021,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,586389.34,IT,,,
+GL000022,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,147937.71,LEGAL,,,
+GL000023,2025Q1,2025-03-31,6000,Salaries and social charges,expense,D,596917.44,OPERATIONS,,,
+GL000024,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,42556.26,ACTUARIAL,,,
+GL000025,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,168151.82,CLAIMS,,,
+GL000026,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,32751.71,CORPORATE,,,
+GL000027,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,57863.70,DISTRIBUTION,,,
+GL000028,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,10853.93,FACILITIES,,,
+GL000029,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,22484.74,HR,,,
+GL000030,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,70375.41,INVESTMENTS,,,
+GL000031,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,612303.56,IT,,,
+GL000032,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,7973.12,LEGAL,,,
+GL000033,2025Q1,2025-03-31,6100,IT licences and cloud services,expense,D,146600.84,OPERATIONS,,,
+GL000034,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,11897.05,ACTUARIAL,,,
+GL000035,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,59113.89,CLAIMS,,,
+GL000036,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,23139.05,CORPORATE,,,
+GL000037,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,32022.22,DISTRIBUTION,,,
+GL000038,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,453063.06,FACILITIES,,,
+GL000039,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,24649.80,HR,,,
+GL000040,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,12531.31,INVESTMENTS,,,
+GL000041,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,29082.79,IT,,,
+GL000042,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,3041.07,LEGAL,,,
+GL000043,2025Q1,2025-03-31,6200,Rent and facilities,expense,D,33053.72,OPERATIONS,,,
+GL000044,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,30152.46,ACTUARIAL,,,
+GL000045,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,201882.04,CLAIMS,,,
+GL000046,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,125529.04,CORPORATE,,,
+GL000047,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,42042.52,DISTRIBUTION,,,
+GL000048,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,6796.09,FACILITIES,,,
+GL000049,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,38083.68,HR,,,
+GL000050,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,107688.07,INVESTMENTS,,,
+GL000051,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,69364.07,IT,,,
+GL000052,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,119646.54,LEGAL,,,
+GL000053,2025Q1,2025-03-31,6300,Professional and legal fees,expense,D,27141.37,OPERATIONS,,,
+GL000054,2025Q1,2025-03-31,6400,Broker commissions,expense,D,1309064.45,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000055,2025Q1,2025-03-31,6400,Broker commissions,expense,D,2991710.81,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000056,2025Q1,2025-03-31,6400,Broker commissions,expense,D,1875695.32,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000057,2025Q1,2025-03-31,6400,Broker commissions,expense,D,3184970.21,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000058,2025Q1,2025-03-31,6400,Broker commissions,expense,D,2908979.81,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000059,2025Q1,2025-03-31,6400,Broker commissions,expense,D,2533500.97,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000060,2025Q1,2025-03-31,6400,Broker commissions,expense,D,2450539.63,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000061,2025Q1,2025-03-31,6400,Broker commissions,expense,D,2809420.18,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000062,2025Q1,2025-03-31,6400,Broker commissions,expense,D,2681216.66,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000063,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,15944.17,ACTUARIAL,,,
+GL000064,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,57193.98,CLAIMS,,,
+GL000065,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,52362.95,CORPORATE,,,
+GL000066,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,129155.84,DISTRIBUTION,,,
+GL000067,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,33276.90,FACILITIES,,,
+GL000068,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,20582.58,HR,,,
+GL000069,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,6850.27,INVESTMENTS,,,
+GL000070,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,50462.29,IT,,,
+GL000071,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,9133.45,LEGAL,,,
+GL000072,2025Q1,2025-03-31,6500,Other administrative expenses,expense,D,78229.59,OPERATIONS,,,
+GL000073,2025Q2,2025-06-30,1020,Bank,cash,D,69432732.12,,,,net cash settlement
+GL000074,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,5457136.93,,COMLIAB,,bordereau 1
+GL000075,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,8073530.31,,COMLIAB,,bordereau 2
+GL000076,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,6077175.90,,COMLIAB,,bordereau 3
+GL000077,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,16149563.26,,MOTOR,,bordereau 1
+GL000078,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,14104512.39,,MOTOR,,bordereau 2
+GL000079,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,12883179.25,,MOTOR,,bordereau 3
+GL000080,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,27222432.65,,PROPERTY,,bordereau 1
+GL000081,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,7885163.49,,PROPERTY,,bordereau 2
+GL000082,2025Q2,2025-06-30,3000,Gross written premiums,premium,C,9010050.92,,PROPERTY,,bordereau 3
+GL000083,2025Q2,2025-06-30,4000,Claims paid,claims,D,383583.95,,COMLIAB,2025Q1,
+GL000084,2025Q2,2025-06-30,4000,Claims paid,claims,D,286009.70,,COMLIAB,2025Q2,
+GL000085,2025Q2,2025-06-30,4000,Claims paid,claims,D,2739817.30,,MOTOR,2025Q1,
+GL000086,2025Q2,2025-06-30,4000,Claims paid,claims,D,2245793.47,,MOTOR,2025Q2,
+GL000087,2025Q2,2025-06-30,4000,Claims paid,claims,D,2721564.94,,PROPERTY,2025Q1,
+GL000088,2025Q2,2025-06-30,4000,Claims paid,claims,D,3063848.56,,PROPERTY,2025Q2,
+GL000089,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,741456.13,ACTUARIAL,,,
+GL000090,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,1996058.02,CLAIMS,,,
+GL000091,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,354448.89,CORPORATE,,,
+GL000092,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,886621.83,DISTRIBUTION,,,
+GL000093,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,218140.72,FACILITIES,,,
+GL000094,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,470770.45,HR,,,
+GL000095,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,348732.16,INVESTMENTS,,,
+GL000096,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,1002070.45,IT,,,
+GL000097,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,233524.02,LEGAL,,,
+GL000098,2025Q2,2025-06-30,6000,Salaries and social charges,expense,D,1044441.75,OPERATIONS,,,
+GL000099,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,73985.45,ACTUARIAL,,,
+GL000100,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,208469.06,CLAIMS,,,
+GL000101,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,58159.66,CORPORATE,,,
+GL000102,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,55383.41,DISTRIBUTION,,,
+GL000103,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,35420.68,FACILITIES,,,
+GL000104,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,33293.26,HR,,,
+GL000105,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,149576.54,INVESTMENTS,,,
+GL000106,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,845273.62,IT,,,
+GL000107,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,9445.01,LEGAL,,,
+GL000108,2025Q2,2025-06-30,6100,IT licences and cloud services,expense,D,232416.91,OPERATIONS,,,
+GL000109,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,50571.90,ACTUARIAL,,,
+GL000110,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,93851.38,CLAIMS,,,
+GL000111,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,57598.16,CORPORATE,,,
+GL000112,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,74342.79,DISTRIBUTION,,,
+GL000113,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,681557.30,FACILITIES,,,
+GL000114,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,54904.76,HR,,,
+GL000115,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,19213.20,INVESTMENTS,,,
+GL000116,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,59503.16,IT,,,
+GL000117,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,8273.39,LEGAL,,,
+GL000118,2025Q2,2025-06-30,6200,Rent and facilities,expense,D,34705.69,OPERATIONS,,,
+GL000119,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,40004.19,ACTUARIAL,,,
+GL000120,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,401012.90,CLAIMS,,,
+GL000121,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,223721.73,CORPORATE,,,
+GL000122,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,96922.14,DISTRIBUTION,,,
+GL000123,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,17301.16,FACILITIES,,,
+GL000124,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,97391.67,HR,,,
+GL000125,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,164760.76,INVESTMENTS,,,
+GL000126,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,94479.64,IT,,,
+GL000127,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,208563.59,LEGAL,,,
+GL000128,2025Q2,2025-06-30,6300,Professional and legal fees,expense,D,31247.41,OPERATIONS,,,
+GL000129,2025Q2,2025-06-30,6400,Broker commissions,expense,D,763999.17,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000130,2025Q2,2025-06-30,6400,Broker commissions,expense,D,1130294.24,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000131,2025Q2,2025-06-30,6400,Broker commissions,expense,D,850804.63,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000132,2025Q2,2025-06-30,6400,Broker commissions,expense,D,1614956.33,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000133,2025Q2,2025-06-30,6400,Broker commissions,expense,D,1410451.24,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000134,2025Q2,2025-06-30,6400,Broker commissions,expense,D,1288317.92,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000135,2025Q2,2025-06-30,6400,Broker commissions,expense,D,4083364.90,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000136,2025Q2,2025-06-30,6400,Broker commissions,expense,D,1182774.52,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000137,2025Q2,2025-06-30,6400,Broker commissions,expense,D,1351507.64,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000138,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,15863.10,ACTUARIAL,,,
+GL000139,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,195785.79,CLAIMS,,,
+GL000140,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,89196.25,CORPORATE,,,
+GL000141,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,179754.03,DISTRIBUTION,,,
+GL000142,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,84737.60,FACILITIES,,,
+GL000143,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,36713.12,HR,,,
+GL000144,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,4796.55,INVESTMENTS,,,
+GL000145,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,88243.53,IT,,,
+GL000146,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,6216.93,LEGAL,,,
+GL000147,2025Q2,2025-06-30,6500,Other administrative expenses,expense,D,104002.63,OPERATIONS,,,
+GL000148,2025Q3,2025-09-30,1020,Bank,cash,D,50944662.35,,,,net cash settlement
+GL000149,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,5564365.62,,COMLIAB,,bordereau 1
+GL000150,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,4349846.53,,COMLIAB,,bordereau 2
+GL000151,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,4791670.20,,COMLIAB,,bordereau 3
+GL000152,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,19692748.16,,MOTOR,,bordereau 1
+GL000153,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,12228542.98,,MOTOR,,bordereau 2
+GL000154,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,11215963.76,,MOTOR,,bordereau 3
+GL000155,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,18164247.76,,PROPERTY,,bordereau 1
+GL000156,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,18534929.62,,PROPERTY,,bordereau 2
+GL000157,2025Q3,2025-09-30,3000,Gross written premiums,premium,C,7418469.68,,PROPERTY,,bordereau 3
+GL000158,2025Q3,2025-09-30,4000,Claims paid,claims,D,350455.53,,COMLIAB,2025Q1,
+GL000159,2025Q3,2025-09-30,4000,Claims paid,claims,D,567441.85,,COMLIAB,2025Q2,
+GL000160,2025Q3,2025-09-30,4000,Claims paid,claims,D,356515.12,,COMLIAB,2025Q3,
+GL000161,2025Q3,2025-09-30,4000,Claims paid,claims,D,1808086.07,,MOTOR,2025Q1,
+GL000162,2025Q3,2025-09-30,4000,Claims paid,claims,D,4321753.91,,MOTOR,2025Q2,
+GL000163,2025Q3,2025-09-30,4000,Claims paid,claims,D,2852221.17,,MOTOR,2025Q3,
+GL000164,2025Q3,2025-09-30,4000,Claims paid,claims,D,1440038.63,,PROPERTY,2025Q1,
+GL000165,2025Q3,2025-09-30,4000,Claims paid,claims,D,5862742.31,,PROPERTY,2025Q2,
+GL000166,2025Q3,2025-09-30,4000,Claims paid,claims,D,3984775.91,,PROPERTY,2025Q3,
+GL000167,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,1062263.81,ACTUARIAL,,,
+GL000168,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,2559609.98,CLAIMS,,,
+GL000169,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,616573.30,CORPORATE,,,
+GL000170,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,1231625.51,DISTRIBUTION,,,
+GL000171,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,325870.77,FACILITIES,,,
+GL000172,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,715684.12,HR,,,
+GL000173,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,476167.38,INVESTMENTS,,,
+GL000174,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,1035871.78,IT,,,
+GL000175,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,318179.42,LEGAL,,,
+GL000176,2025Q3,2025-09-30,6000,Salaries and social charges,expense,D,1267111.95,OPERATIONS,,,
+GL000177,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,106591.00,ACTUARIAL,,,
+GL000178,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,518584.54,CLAIMS,,,
+GL000179,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,58347.54,CORPORATE,,,
+GL000180,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,95662.99,DISTRIBUTION,,,
+GL000181,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,33542.53,FACILITIES,,,
+GL000182,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,70031.62,HR,,,
+GL000183,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,170632.58,INVESTMENTS,,,
+GL000184,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,1453343.25,IT,,,
+GL000185,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,19781.11,LEGAL,,,
+GL000186,2025Q3,2025-09-30,6100,IT licences and cloud services,expense,D,352989.42,OPERATIONS,,,
+GL000187,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,15338.78,ACTUARIAL,,,
+GL000188,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,139197.05,CLAIMS,,,
+GL000189,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,51088.58,CORPORATE,,,
+GL000190,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,50601.79,DISTRIBUTION,,,
+GL000191,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,949360.34,FACILITIES,,,
+GL000192,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,31392.01,HR,,,
+GL000193,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,18532.04,INVESTMENTS,,,
+GL000194,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,52671.08,IT,,,
+GL000195,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,9637.42,LEGAL,,,
+GL000196,2025Q3,2025-09-30,6200,Rent and facilities,expense,D,48404.83,OPERATIONS,,,
+GL000197,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,46765.17,ACTUARIAL,,,
+GL000198,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,521741.22,CLAIMS,,,
+GL000199,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,206693.25,CORPORATE,,,
+GL000200,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,59240.33,DISTRIBUTION,,,
+GL000201,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,6028.76,FACILITIES,,,
+GL000202,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,79462.84,HR,,,
+GL000203,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,244608.68,INVESTMENTS,,,
+GL000204,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,77260.30,IT,,,
+GL000205,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,276903.22,LEGAL,,,
+GL000206,2025Q3,2025-09-30,6300,Professional and legal fees,expense,D,11973.60,OPERATIONS,,,
+GL000207,2025Q3,2025-09-30,6400,Broker commissions,expense,D,779011.19,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000208,2025Q3,2025-09-30,6400,Broker commissions,expense,D,608978.51,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000209,2025Q3,2025-09-30,6400,Broker commissions,expense,D,670833.83,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000210,2025Q3,2025-09-30,6400,Broker commissions,expense,D,1969274.82,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000211,2025Q3,2025-09-30,6400,Broker commissions,expense,D,1222854.30,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000212,2025Q3,2025-09-30,6400,Broker commissions,expense,D,1121596.38,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000213,2025Q3,2025-09-30,6400,Broker commissions,expense,D,2724637.16,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000214,2025Q3,2025-09-30,6400,Broker commissions,expense,D,2780239.44,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000215,2025Q3,2025-09-30,6400,Broker commissions,expense,D,1112770.45,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000216,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,38840.26,ACTUARIAL,,,
+GL000217,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,276052.98,CLAIMS,,,
+GL000218,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,131014.38,CORPORATE,,,
+GL000219,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,273207.91,DISTRIBUTION,,,
+GL000220,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,80680.50,FACILITIES,,,
+GL000221,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,45106.31,HR,,,
+GL000222,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,18527.76,INVESTMENTS,,,
+GL000223,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,102301.30,IT,,,
+GL000224,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,24780.69,LEGAL,,,
+GL000225,2025Q3,2025-09-30,6500,Other administrative expenses,expense,D,106017.40,OPERATIONS,,,
+GL000226,2025Q4,2025-12-31,1020,Bank,cash,D,34297078.81,,,,net cash settlement
+GL000227,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,3281887.06,,COMLIAB,,bordereau 1
+GL000228,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,2134991.67,,COMLIAB,,bordereau 2
+GL000229,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,14190964.41,,COMLIAB,,bordereau 3
+GL000230,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,8825889.45,,MOTOR,,bordereau 1
+GL000231,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,14303195.65,,MOTOR,,bordereau 2
+GL000232,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,20008169.81,,MOTOR,,bordereau 3
+GL000233,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,11290025.59,,PROPERTY,,bordereau 1
+GL000234,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,14582080.48,,PROPERTY,,bordereau 2
+GL000235,2025Q4,2025-12-31,3000,Gross written premiums,premium,C,9422011.58,,PROPERTY,,bordereau 3
+GL000236,2025Q4,2025-12-31,4000,Claims paid,claims,D,287588.17,,COMLIAB,2025Q1,
+GL000237,2025Q4,2025-12-31,4000,Claims paid,claims,D,491231.14,,COMLIAB,2025Q2,
+GL000238,2025Q4,2025-12-31,4000,Claims paid,claims,D,735510.50,,COMLIAB,2025Q3,
+GL000239,2025Q4,2025-12-31,4000,Claims paid,claims,D,434816.48,,COMLIAB,2025Q4,
+GL000240,2025Q4,2025-12-31,4000,Claims paid,claims,D,896371.15,,MOTOR,2025Q1,
+GL000241,2025Q4,2025-12-31,4000,Claims paid,claims,D,2806293.25,,MOTOR,2025Q2,
+GL000242,2025Q4,2025-12-31,4000,Claims paid,claims,D,5659560.45,,MOTOR,2025Q3,
+GL000243,2025Q4,2025-12-31,4000,Claims paid,claims,D,3445114.72,,MOTOR,2025Q4,
+GL000244,2025Q4,2025-12-31,4000,Claims paid,claims,D,317362.02,,PROPERTY,2025Q1,
+GL000245,2025Q4,2025-12-31,4000,Claims paid,claims,D,3457113.08,,PROPERTY,2025Q2,
+GL000246,2025Q4,2025-12-31,4000,Claims paid,claims,D,7745746.14,,PROPERTY,2025Q3,
+GL000247,2025Q4,2025-12-31,4000,Claims paid,claims,D,4314801.68,,PROPERTY,2025Q4,
+GL000248,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,1245711.27,ACTUARIAL,,,
+GL000249,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,3093586.32,CLAIMS,,,
+GL000250,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,680268.86,CORPORATE,,,
+GL000251,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,1529247.03,DISTRIBUTION,,,
+GL000252,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,445872.94,FACILITIES,,,
+GL000253,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,936661.15,HR,,,
+GL000254,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,636646.64,INVESTMENTS,,,
+GL000255,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,1467075.80,IT,,,
+GL000256,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,427270.18,LEGAL,,,
+GL000257,2025Q4,2025-12-31,6000,Salaries and social charges,expense,D,1558962.89,OPERATIONS,,,
+GL000258,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,195350.55,ACTUARIAL,,,
+GL000259,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,646242.72,CLAIMS,,,
+GL000260,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,68521.62,CORPORATE,,,
+GL000261,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,89762.08,DISTRIBUTION,,,
+GL000262,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,62607.76,FACILITIES,,,
+GL000263,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,78023.38,HR,,,
+GL000264,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,171543.44,INVESTMENTS,,,
+GL000265,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,1837329.32,IT,,,
+GL000266,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,31130.86,LEGAL,,,
+GL000267,2025Q4,2025-12-31,6100,IT licences and cloud services,expense,D,478877.13,OPERATIONS,,,
+GL000268,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,23574.45,ACTUARIAL,,,
+GL000269,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,163871.71,CLAIMS,,,
+GL000270,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,22440.68,CORPORATE,,,
+GL000271,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,79099.27,DISTRIBUTION,,,
+GL000272,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,1163317.28,FACILITIES,,,
+GL000273,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,54246.49,HR,,,
+GL000274,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,30670.73,INVESTMENTS,,,
+GL000275,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,92495.68,IT,,,
+GL000276,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,20678.87,LEGAL,,,
+GL000277,2025Q4,2025-12-31,6200,Rent and facilities,expense,D,55107.42,OPERATIONS,,,
+GL000278,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,39484.43,ACTUARIAL,,,
+GL000279,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,812968.25,CLAIMS,,,
+GL000280,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,422305.92,CORPORATE,,,
+GL000281,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,104034.89,DISTRIBUTION,,,
+GL000282,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,38578.05,FACILITIES,,,
+GL000283,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,88216.58,HR,,,
+GL000284,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,304455.48,INVESTMENTS,,,
+GL000285,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,72999.04,IT,,,
+GL000286,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,262793.24,LEGAL,,,
+GL000287,2025Q4,2025-12-31,6300,Professional and legal fees,expense,D,83364.28,OPERATIONS,,,
+GL000288,2025Q4,2025-12-31,6400,Broker commissions,expense,D,459464.19,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000289,2025Q4,2025-12-31,6400,Broker commissions,expense,D,298898.83,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000290,2025Q4,2025-12-31,6400,Broker commissions,expense,D,1986735.02,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000291,2025Q4,2025-12-31,6400,Broker commissions,expense,D,882588.94,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000292,2025Q4,2025-12-31,6400,Broker commissions,expense,D,1430319.57,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000293,2025Q4,2025-12-31,6400,Broker commissions,expense,D,2000816.98,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000294,2025Q4,2025-12-31,6400,Broker commissions,expense,D,1693503.84,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000295,2025Q4,2025-12-31,6400,Broker commissions,expense,D,2187312.07,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000296,2025Q4,2025-12-31,6400,Broker commissions,expense,D,1413301.74,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000297,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,70067.89,ACTUARIAL,,,
+GL000298,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,218272.27,CLAIMS,,,
+GL000299,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,155179.18,CORPORATE,,,
+GL000300,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,293903.74,DISTRIBUTION,,,
+GL000301,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,68870.03,FACILITIES,,,
+GL000302,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,73672.27,HR,,,
+GL000303,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,28227.03,INVESTMENTS,,,
+GL000304,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,92418.58,IT,,,
+GL000305,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,24762.33,LEGAL,,,
+GL000306,2025Q4,2025-12-31,6500,Other administrative expenses,expense,D,156918.93,OPERATIONS,,,
+GL000307,2026Q1,2026-03-31,1020,Bank,cash,D,104698295.26,,,,net cash settlement
+GL000308,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,21683174.98,,COMLIAB,,bordereau 1
+GL000309,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,12222868.49,,COMLIAB,,bordereau 2
+GL000310,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,11093956.53,,COMLIAB,,bordereau 3
+GL000311,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,30761250.64,,MOTOR,,bordereau 1
+GL000312,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,19923854.38,,MOTOR,,bordereau 2
+GL000313,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,37314894.98,,MOTOR,,bordereau 3
+GL000314,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,23097230.21,,PROPERTY,,bordereau 1
+GL000315,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,10077646.50,,PROPERTY,,bordereau 2
+GL000316,2026Q1,2026-03-31,3000,Gross written premiums,premium,C,20825123.29,,PROPERTY,,bordereau 3
+GL000317,2026Q1,2026-03-31,4000,Claims paid,claims,D,296815.44,,COMLIAB,2025Q1,
+GL000318,2026Q1,2026-03-31,4000,Claims paid,claims,D,429687.77,,COMLIAB,2025Q2,
+GL000319,2026Q1,2026-03-31,4000,Claims paid,claims,D,592869.88,,COMLIAB,2025Q3,
+GL000320,2026Q1,2026-03-31,4000,Claims paid,claims,D,875606.84,,COMLIAB,2025Q4,
+GL000321,2026Q1,2026-03-31,4000,Claims paid,claims,D,435345.05,,COMLIAB,2026Q1,
+GL000322,2026Q1,2026-03-31,4000,Claims paid,claims,D,886437.30,,MOTOR,2025Q1,
+GL000323,2026Q1,2026-03-31,4000,Claims paid,claims,D,1375024.86,,MOTOR,2025Q2,
+GL000324,2026Q1,2026-03-31,4000,Claims paid,claims,D,3857413.56,,MOTOR,2025Q3,
+GL000325,2026Q1,2026-03-31,4000,Claims paid,claims,D,7340098.83,,MOTOR,2025Q4,
+GL000326,2026Q1,2026-03-31,4000,Claims paid,claims,D,3591484.36,,MOTOR,2026Q1,
+GL000327,2026Q1,2026-03-31,4000,Claims paid,claims,D,317539.20,,PROPERTY,2025Q1,
+GL000328,2026Q1,2026-03-31,4000,Claims paid,claims,D,739626.24,,PROPERTY,2025Q2,
+GL000329,2026Q1,2026-03-31,4000,Claims paid,claims,D,4599702.32,,PROPERTY,2025Q3,
+GL000330,2026Q1,2026-03-31,4000,Claims paid,claims,D,8167288.06,,PROPERTY,2025Q4,
+GL000331,2026Q1,2026-03-31,4000,Claims paid,claims,D,4287044.50,,PROPERTY,2026Q1,
+GL000332,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,1283884.62,ACTUARIAL,,,
+GL000333,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,3451145.63,CLAIMS,,,
+GL000334,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,787089.36,CORPORATE,,,
+GL000335,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,1596249.15,DISTRIBUTION,,,
+GL000336,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,358105.74,FACILITIES,,,
+GL000337,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,930455.41,HR,,,
+GL000338,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,672183.15,INVESTMENTS,,,
+GL000339,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,1426371.43,IT,,,
+GL000340,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,372330.33,LEGAL,,,
+GL000341,2026Q1,2026-03-31,6000,Salaries and social charges,expense,D,1356219.64,OPERATIONS,,,
+GL000342,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,133662.17,ACTUARIAL,,,
+GL000343,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,465702.21,CLAIMS,,,
+GL000344,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,64878.70,CORPORATE,,,
+GL000345,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,144625.72,DISTRIBUTION,,,
+GL000346,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,121953.25,FACILITIES,,,
+GL000347,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,62448.49,HR,,,
+GL000348,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,234781.52,INVESTMENTS,,,
+GL000349,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,1786653.44,IT,,,
+GL000350,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,46747.97,LEGAL,,,
+GL000351,2026Q1,2026-03-31,6100,IT licences and cloud services,expense,D,517849.70,OPERATIONS,,,
+GL000352,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,20365.70,ACTUARIAL,,,
+GL000353,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,177525.90,CLAIMS,,,
+GL000354,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,53488.31,CORPORATE,,,
+GL000355,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,60485.86,DISTRIBUTION,,,
+GL000356,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,1256993.91,FACILITIES,,,
+GL000357,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,67902.75,HR,,,
+GL000358,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,29602.41,INVESTMENTS,,,
+GL000359,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,123098.34,IT,,,
+GL000360,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,21062.54,LEGAL,,,
+GL000361,2026Q1,2026-03-31,6200,Rent and facilities,expense,D,148778.10,OPERATIONS,,,
+GL000362,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,67452.22,ACTUARIAL,,,
+GL000363,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,716049.21,CLAIMS,,,
+GL000364,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,380646.85,CORPORATE,,,
+GL000365,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,86476.99,DISTRIBUTION,,,
+GL000366,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,28432.65,FACILITIES,,,
+GL000367,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,104326.50,HR,,,
+GL000368,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,242533.28,INVESTMENTS,,,
+GL000369,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,158344.22,IT,,,
+GL000370,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,376257.78,LEGAL,,,
+GL000371,2026Q1,2026-03-31,6300,Professional and legal fees,expense,D,70908.54,OPERATIONS,,,
+GL000372,2026Q1,2026-03-31,6400,Broker commissions,expense,D,3035644.50,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000373,2026Q1,2026-03-31,6400,Broker commissions,expense,D,1711201.59,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000374,2026Q1,2026-03-31,6400,Broker commissions,expense,D,1553153.91,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000375,2026Q1,2026-03-31,6400,Broker commissions,expense,D,3076125.06,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000376,2026Q1,2026-03-31,6400,Broker commissions,expense,D,1992385.44,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000377,2026Q1,2026-03-31,6400,Broker commissions,expense,D,3731489.50,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000378,2026Q1,2026-03-31,6400,Broker commissions,expense,D,3464584.53,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000379,2026Q1,2026-03-31,6400,Broker commissions,expense,D,1511646.98,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000380,2026Q1,2026-03-31,6400,Broker commissions,expense,D,3123768.49,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000381,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,50699.19,ACTUARIAL,,,
+GL000382,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,260774.75,CLAIMS,,,
+GL000383,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,120531.53,CORPORATE,,,
+GL000384,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,317985.53,DISTRIBUTION,,,
+GL000385,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,86307.85,FACILITIES,,,
+GL000386,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,70079.20,HR,,,
+GL000387,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,28325.04,INVESTMENTS,,,
+GL000388,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,108431.04,IT,,,
+GL000389,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,17137.36,LEGAL,,,
+GL000390,2026Q1,2026-03-31,6500,Other administrative expenses,expense,D,245379.35,OPERATIONS,,,
+GL000391,2026Q2,2026-06-30,1020,Bank,cash,D,30146847.24,,,,net cash settlement
+GL000392,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,8177520.29,,COMLIAB,,bordereau 1
+GL000393,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,5370600.17,,COMLIAB,,bordereau 2
+GL000394,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,6451879.54,,COMLIAB,,bordereau 3
+GL000395,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,9393042.38,,MOTOR,,bordereau 1
+GL000396,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,14640217.46,,MOTOR,,bordereau 2
+GL000397,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,19966740.16,,MOTOR,,bordereau 3
+GL000398,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,11709701.24,,PROPERTY,,bordereau 1
+GL000399,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,27187438.19,,PROPERTY,,bordereau 2
+GL000400,2026Q2,2026-06-30,3000,Gross written premiums,premium,C,6102860.57,,PROPERTY,,bordereau 3
+GL000401,2026Q2,2026-06-30,4000,Claims paid,claims,D,288995.47,,COMLIAB,2025Q1,
+GL000402,2026Q2,2026-06-30,4000,Claims paid,claims,D,416913.81,,COMLIAB,2025Q2,
+GL000403,2026Q2,2026-06-30,4000,Claims paid,claims,D,547250.63,,COMLIAB,2025Q3,
+GL000404,2026Q2,2026-06-30,4000,Claims paid,claims,D,762567.20,,COMLIAB,2025Q4,
+GL000405,2026Q2,2026-06-30,4000,Claims paid,claims,D,853244.90,,COMLIAB,2026Q1,
+GL000406,2026Q2,2026-06-30,4000,Claims paid,claims,D,452901.91,,COMLIAB,2026Q2,
+GL000407,2026Q2,2026-06-30,4000,Claims paid,claims,D,886183.53,,MOTOR,2025Q1,
+GL000408,2026Q2,2026-06-30,4000,Claims paid,claims,D,1285663.07,,MOTOR,2025Q2,
+GL000409,2026Q2,2026-06-30,4000,Claims paid,claims,D,1762458.38,,MOTOR,2025Q3,
+GL000410,2026Q2,2026-06-30,4000,Claims paid,claims,D,4701495.61,,MOTOR,2025Q4,
+GL000411,2026Q2,2026-06-30,4000,Claims paid,claims,D,7131223.89,,MOTOR,2026Q1,
+GL000412,2026Q2,2026-06-30,4000,Claims paid,claims,D,3539628.47,,MOTOR,2026Q2,
+GL000413,2026Q2,2026-06-30,4000,Claims paid,claims,D,309961.99,,PROPERTY,2025Q1,
+GL000414,2026Q2,2026-06-30,4000,Claims paid,claims,D,722448.63,,PROPERTY,2025Q2,
+GL000415,2026Q2,2026-06-30,4000,Claims paid,claims,D,946357.76,,PROPERTY,2025Q3,
+GL000416,2026Q2,2026-06-30,4000,Claims paid,claims,D,4734182.21,,PROPERTY,2025Q4,
+GL000417,2026Q2,2026-06-30,4000,Claims paid,claims,D,8798238.29,,PROPERTY,2026Q1,
+GL000418,2026Q2,2026-06-30,4000,Claims paid,claims,D,5806606.88,,PROPERTY,2026Q2,
+GL000419,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,1305409.44,ACTUARIAL,,,
+GL000420,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,3521808.14,CLAIMS,,,
+GL000421,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,820875.40,CORPORATE,,,
+GL000422,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,1549925.10,DISTRIBUTION,,,
+GL000423,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,289004.25,FACILITIES,,,
+GL000424,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,898772.19,HR,,,
+GL000425,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,634011.31,INVESTMENTS,,,
+GL000426,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,1534680.26,IT,,,
+GL000427,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,417863.43,LEGAL,,,
+GL000428,2026Q2,2026-06-30,6000,Salaries and social charges,expense,D,1451603.84,OPERATIONS,,,
+GL000429,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,140521.52,ACTUARIAL,,,
+GL000430,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,483762.31,CLAIMS,,,
+GL000431,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,43242.53,CORPORATE,,,
+GL000432,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,129342.93,DISTRIBUTION,,,
+GL000433,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,37506.54,FACILITIES,,,
+GL000434,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,64413.47,HR,,,
+GL000435,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,163569.52,INVESTMENTS,,,
+GL000436,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,1519820.77,IT,,,
+GL000437,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,17764.65,LEGAL,,,
+GL000438,2026Q2,2026-06-30,6100,IT licences and cloud services,expense,D,476811.26,OPERATIONS,,,
+GL000439,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,48182.66,ACTUARIAL,,,
+GL000440,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,152560.73,CLAIMS,,,
+GL000441,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,40101.46,CORPORATE,,,
+GL000442,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,108655.48,DISTRIBUTION,,,
+GL000443,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,1366093.11,FACILITIES,,,
+GL000444,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,34956.28,HR,,,
+GL000445,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,25301.92,INVESTMENTS,,,
+GL000446,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,172735.69,IT,,,
+GL000447,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,6017.97,LEGAL,,,
+GL000448,2026Q2,2026-06-30,6200,Rent and facilities,expense,D,133531.57,OPERATIONS,,,
+GL000449,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,63139.55,ACTUARIAL,,,
+GL000450,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,686514.54,CLAIMS,,,
+GL000451,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,392881.27,CORPORATE,,,
+GL000452,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,42885.39,DISTRIBUTION,,,
+GL000453,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,27112.15,FACILITIES,,,
+GL000454,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,118377.59,HR,,,
+GL000455,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,355797.46,INVESTMENTS,,,
+GL000456,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,178434.04,IT,,,
+GL000457,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,294813.94,LEGAL,,,
+GL000458,2026Q2,2026-06-30,6300,Professional and legal fees,expense,D,100224.50,OPERATIONS,,,
+GL000459,2026Q2,2026-06-30,6400,Broker commissions,expense,D,1144852.84,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000460,2026Q2,2026-06-30,6400,Broker commissions,expense,D,751884.02,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000461,2026Q2,2026-06-30,6400,Broker commissions,expense,D,903263.14,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000462,2026Q2,2026-06-30,6400,Broker commissions,expense,D,939304.24,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000463,2026Q2,2026-06-30,6400,Broker commissions,expense,D,1464021.75,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000464,2026Q2,2026-06-30,6400,Broker commissions,expense,D,1996674.02,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000465,2026Q2,2026-06-30,6400,Broker commissions,expense,D,1756455.19,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000466,2026Q2,2026-06-30,6400,Broker commissions,expense,D,4078115.73,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000467,2026Q2,2026-06-30,6400,Broker commissions,expense,D,915429.09,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000468,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,50382.06,ACTUARIAL,,,
+GL000469,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,133585.81,CLAIMS,,,
+GL000470,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,117915.66,CORPORATE,,,
+GL000471,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,335742.74,DISTRIBUTION,,,
+GL000472,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,67127.04,FACILITIES,,,
+GL000473,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,60915.16,HR,,,
+GL000474,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,33392.96,INVESTMENTS,,,
+GL000475,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,103437.21,IT,,,
+GL000476,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,26030.52,LEGAL,,,
+GL000477,2026Q2,2026-06-30,6500,Other administrative expenses,expense,D,179274.79,OPERATIONS,,,
+GL000478,2026Q3,2026-09-30,1020,Bank,cash,D,16190207.02,,,,net cash settlement
+GL000479,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,5186764.77,,COMLIAB,,bordereau 1
+GL000480,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,4782754.04,,COMLIAB,,bordereau 2
+GL000481,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,5030481.19,,COMLIAB,,bordereau 3
+GL000482,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,17533287.46,,MOTOR,,bordereau 1
+GL000483,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,12657729.58,,MOTOR,,bordereau 2
+GL000484,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,13808982.96,,MOTOR,,bordereau 3
+GL000485,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,11231843.87,,PROPERTY,,bordereau 1
+GL000486,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,17142463.53,,PROPERTY,,bordereau 2
+GL000487,2026Q3,2026-09-30,3000,Gross written premiums,premium,C,16625692.60,,PROPERTY,,bordereau 3
+GL000488,2026Q3,2026-09-30,4000,Claims paid,claims,D,304543.16,,COMLIAB,2025Q1,
+GL000489,2026Q3,2026-09-30,4000,Claims paid,claims,D,434440.22,,COMLIAB,2025Q2,
+GL000490,2026Q3,2026-09-30,4000,Claims paid,claims,D,524627.20,,COMLIAB,2025Q3,
+GL000491,2026Q3,2026-09-30,4000,Claims paid,claims,D,652248.98,,COMLIAB,2025Q4,
+GL000492,2026Q3,2026-09-30,4000,Claims paid,claims,D,799620.43,,COMLIAB,2026Q1,
+GL000493,2026Q3,2026-09-30,4000,Claims paid,claims,D,934383.17,,COMLIAB,2026Q2,
+GL000494,2026Q3,2026-09-30,4000,Claims paid,claims,D,473025.55,,COMLIAB,2026Q3,
+GL000495,2026Q3,2026-09-30,4000,Claims paid,claims,D,681741.27,,MOTOR,2025Q1,
+GL000496,2026Q3,2026-09-30,4000,Claims paid,claims,D,1289710.66,,MOTOR,2025Q2,
+GL000497,2026Q3,2026-09-30,4000,Claims paid,claims,D,1753906.54,,MOTOR,2025Q3,
+GL000498,2026Q3,2026-09-30,4000,Claims paid,claims,D,2322303.78,,MOTOR,2025Q4,
+GL000499,2026Q3,2026-09-30,4000,Claims paid,claims,D,4547008.39,,MOTOR,2026Q1,
+GL000500,2026Q3,2026-09-30,4000,Claims paid,claims,D,6759886.76,,MOTOR,2026Q2,
+GL000501,2026Q3,2026-09-30,4000,Claims paid,claims,D,3419341.59,,MOTOR,2026Q3,
+GL000502,2026Q3,2026-09-30,4000,Claims paid,claims,D,202146.52,,PROPERTY,2025Q1,
+GL000503,2026Q3,2026-09-30,4000,Claims paid,claims,D,770489.84,,PROPERTY,2025Q2,
+GL000504,2026Q3,2026-09-30,4000,Claims paid,claims,D,940306.72,,PROPERTY,2025Q3,
+GL000505,2026Q3,2026-09-30,4000,Claims paid,claims,D,1077900.83,,PROPERTY,2025Q4,
+GL000506,2026Q3,2026-09-30,4000,Claims paid,claims,D,4939788.21,,PROPERTY,2026Q1,
+GL000507,2026Q3,2026-09-30,4000,Claims paid,claims,D,10830355.50,,PROPERTY,2026Q2,
+GL000508,2026Q3,2026-09-30,4000,Claims paid,claims,D,5080186.14,,PROPERTY,2026Q3,
+GL000509,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,1304868.83,ACTUARIAL,,,
+GL000510,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,5474330.50,CLAIMS,,,
+GL000511,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,801246.63,CORPORATE,,,
+GL000512,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,1567243.02,DISTRIBUTION,,,
+GL000513,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,422169.07,FACILITIES,,,
+GL000514,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,868274.75,HR,,,
+GL000515,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,586037.86,INVESTMENTS,,,
+GL000516,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,2091864.60,IT,,,
+GL000517,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,402254.45,LEGAL,,,
+GL000518,2026Q3,2026-09-30,6000,Salaries and social charges,expense,D,1536693.53,OPERATIONS,,,
+GL000519,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,151714.97,ACTUARIAL,,,
+GL000520,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,919611.94,CLAIMS,,,
+GL000521,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,52416.35,CORPORATE,,,
+GL000522,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,107060.24,DISTRIBUTION,,,
+GL000523,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,55074.96,FACILITIES,,,
+GL000524,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,72009.61,HR,,,
+GL000525,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,151406.34,INVESTMENTS,,,
+GL000526,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,2742212.24,IT,,,
+GL000527,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,10385.36,LEGAL,,,
+GL000528,2026Q3,2026-09-30,6100,IT licences and cloud services,expense,D,526700.23,OPERATIONS,,,
+GL000529,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,6464.00,ACTUARIAL,,,
+GL000530,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,157611.48,CLAIMS,,,
+GL000531,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,49346.23,CORPORATE,,,
+GL000532,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,65333.28,DISTRIBUTION,,,
+GL000533,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,1267087.69,FACILITIES,,,
+GL000534,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,58565.93,HR,,,
+GL000535,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,28404.12,INVESTMENTS,,,
+GL000536,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,125206.39,IT,,,
+GL000537,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,8050.85,LEGAL,,,
+GL000538,2026Q3,2026-09-30,6200,Rent and facilities,expense,D,118717.91,OPERATIONS,,,
+GL000539,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,74614.94,ACTUARIAL,,,
+GL000540,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,1102115.34,CLAIMS,,,
+GL000541,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,337545.53,CORPORATE,,,
+GL000542,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,143158.77,DISTRIBUTION,,,
+GL000543,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,30991.86,FACILITIES,,,
+GL000544,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,102658.73,HR,,,
+GL000545,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,382458.88,INVESTMENTS,,,
+GL000546,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,202181.81,IT,,,
+GL000547,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,359436.15,LEGAL,,,
+GL000548,2026Q3,2026-09-30,6300,Professional and legal fees,expense,D,53979.62,OPERATIONS,,,
+GL000549,2026Q3,2026-09-30,6400,Broker commissions,expense,D,726147.07,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000550,2026Q3,2026-09-30,6400,Broker commissions,expense,D,669585.57,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000551,2026Q3,2026-09-30,6400,Broker commissions,expense,D,704267.37,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000552,2026Q3,2026-09-30,6400,Broker commissions,expense,D,1753328.75,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000553,2026Q3,2026-09-30,6400,Broker commissions,expense,D,1265772.96,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000554,2026Q3,2026-09-30,6400,Broker commissions,expense,D,1380898.30,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000555,2026Q3,2026-09-30,6400,Broker commissions,expense,D,1684776.58,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000556,2026Q3,2026-09-30,6400,Broker commissions,expense,D,2571369.53,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000557,2026Q3,2026-09-30,6400,Broker commissions,expense,D,2493853.89,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000558,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,47827.23,ACTUARIAL,,,
+GL000559,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,261782.56,CLAIMS,,,
+GL000560,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,137672.29,CORPORATE,,,
+GL000561,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,320428.80,DISTRIBUTION,,,
+GL000562,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,89414.78,FACILITIES,,,
+GL000563,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,93032.91,HR,,,
+GL000564,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,33104.56,INVESTMENTS,,,
+GL000565,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,125373.27,IT,,,
+GL000566,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,26436.58,LEGAL,,,
+GL000567,2026Q3,2026-09-30,6500,Other administrative expenses,expense,D,169253.53,OPERATIONS,,,
+GL000568,2026Q4,2026-12-31,1020,Bank,cash,D,13650505.78,,,,net cash settlement
+GL000569,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,8329521.06,,COMLIAB,,bordereau 1
+GL000570,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,6072337.53,,COMLIAB,,bordereau 2
+GL000571,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,5598141.41,,COMLIAB,,bordereau 3
+GL000572,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,19496255.34,,MOTOR,,bordereau 1
+GL000573,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,18484783.75,,MOTOR,,bordereau 2
+GL000574,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,6018960.91,,MOTOR,,bordereau 3
+GL000575,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,9125966.07,,PROPERTY,,bordereau 1
+GL000576,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,15918459.98,,PROPERTY,,bordereau 2
+GL000577,2026Q4,2026-12-31,3000,Gross written premiums,premium,C,10955573.95,,PROPERTY,,bordereau 3
+GL000578,2026Q4,2026-12-31,4000,Claims paid,claims,D,345944.41,,COMLIAB,2025Q1,
+GL000579,2026Q4,2026-12-31,4000,Claims paid,claims,D,458008.25,,COMLIAB,2025Q2,
+GL000580,2026Q4,2026-12-31,4000,Claims paid,claims,D,517954.76,,COMLIAB,2025Q3,
+GL000581,2026Q4,2026-12-31,4000,Claims paid,claims,D,653587.14,,COMLIAB,2025Q4,
+GL000582,2026Q4,2026-12-31,4000,Claims paid,claims,D,680540.35,,COMLIAB,2026Q1,
+GL000583,2026Q4,2026-12-31,4000,Claims paid,claims,D,782165.82,,COMLIAB,2026Q2,
+GL000584,2026Q4,2026-12-31,4000,Claims paid,claims,D,905667.09,,COMLIAB,2026Q3,
+GL000585,2026Q4,2026-12-31,4000,Claims paid,claims,D,459137.61,,COMLIAB,2026Q4,
+GL000586,2026Q4,2026-12-31,4000,Claims paid,claims,D,484834.51,,MOTOR,2025Q1,
+GL000587,2026Q4,2026-12-31,4000,Claims paid,claims,D,980522.68,,MOTOR,2025Q2,
+GL000588,2026Q4,2026-12-31,4000,Claims paid,claims,D,1759251.87,,MOTOR,2025Q3,
+GL000589,2026Q4,2026-12-31,4000,Claims paid,claims,D,2174588.90,,MOTOR,2025Q4,
+GL000590,2026Q4,2026-12-31,4000,Claims paid,claims,D,2182703.36,,MOTOR,2026Q1,
+GL000591,2026Q4,2026-12-31,4000,Claims paid,claims,D,4680965.76,,MOTOR,2026Q2,
+GL000592,2026Q4,2026-12-31,4000,Claims paid,claims,D,7547943.25,,MOTOR,2026Q3,
+GL000593,2026Q4,2026-12-31,4000,Claims paid,claims,D,3835708.83,,MOTOR,2026Q4,
+GL000594,2026Q4,2026-12-31,4000,Claims paid,claims,D,91398.78,,PROPERTY,2025Q1,
+GL000595,2026Q4,2026-12-31,4000,Claims paid,claims,D,490018.19,,PROPERTY,2025Q2,
+GL000596,2026Q4,2026-12-31,4000,Claims paid,claims,D,973360.72,,PROPERTY,2025Q3,
+GL000597,2026Q4,2026-12-31,4000,Claims paid,claims,D,1055600.07,,PROPERTY,2025Q4,
+GL000598,2026Q4,2026-12-31,4000,Claims paid,claims,D,1007242.51,,PROPERTY,2026Q1,
+GL000599,2026Q4,2026-12-31,4000,Claims paid,claims,D,6242043.97,,PROPERTY,2026Q2,
+GL000600,2026Q4,2026-12-31,4000,Claims paid,claims,D,9878763.37,,PROPERTY,2026Q3,
+GL000601,2026Q4,2026-12-31,4000,Claims paid,claims,D,4321930.97,,PROPERTY,2026Q4,
+GL000602,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,1295912.95,ACTUARIAL,,,
+GL000603,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,3459527.32,CLAIMS,,,
+GL000604,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,695626.99,CORPORATE,,,
+GL000605,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,1689765.51,DISTRIBUTION,,,
+GL000606,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,415037.48,FACILITIES,,,
+GL000607,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,902994.54,HR,,,
+GL000608,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,602582.14,INVESTMENTS,,,
+GL000609,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,1376731.83,IT,,,
+GL000610,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,394855.89,LEGAL,,,
+GL000611,2026Q4,2026-12-31,6000,Salaries and social charges,expense,D,1552136.94,OPERATIONS,,,
+GL000612,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,139839.17,ACTUARIAL,,,
+GL000613,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,618663.28,CLAIMS,,,
+GL000614,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,45238.31,CORPORATE,,,
+GL000615,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,126785.81,DISTRIBUTION,,,
+GL000616,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,51692.75,FACILITIES,,,
+GL000617,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,77275.07,HR,,,
+GL000618,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,217362.81,INVESTMENTS,,,
+GL000619,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,1760394.10,IT,,,
+GL000620,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,21769.55,LEGAL,,,
+GL000621,2026Q4,2026-12-31,6100,IT licences and cloud services,expense,D,479094.89,OPERATIONS,,,
+GL000622,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,40336.52,ACTUARIAL,,,
+GL000623,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,90818.26,CLAIMS,,,
+GL000624,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,81571.82,CORPORATE,,,
+GL000625,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,74738.51,DISTRIBUTION,,,
+GL000626,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,1147730.52,FACILITIES,,,
+GL000627,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,60688.02,HR,,,
+GL000628,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,24275.58,INVESTMENTS,,,
+GL000629,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,83831.30,IT,,,
+GL000630,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,3984.00,LEGAL,,,
+GL000631,2026Q4,2026-12-31,6200,Rent and facilities,expense,D,114783.28,OPERATIONS,,,
+GL000632,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,89131.54,ACTUARIAL,,,
+GL000633,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,710103.55,CLAIMS,,,
+GL000634,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,406607.90,CORPORATE,,,
+GL000635,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,60308.47,DISTRIBUTION,,,
+GL000636,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,58449.08,FACILITIES,,,
+GL000637,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,75274.79,HR,,,
+GL000638,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,333378.93,INVESTMENTS,,,
+GL000639,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,160596.94,IT,,,
+GL000640,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,325677.98,LEGAL,,,
+GL000641,2026Q4,2026-12-31,6300,Professional and legal fees,expense,D,66833.14,OPERATIONS,,,
+GL000642,2026Q4,2026-12-31,6400,Broker commissions,expense,D,1166132.95,DISTRIBUTION,COMLIAB,,commission bordereau 1
+GL000643,2026Q4,2026-12-31,6400,Broker commissions,expense,D,850127.25,DISTRIBUTION,COMLIAB,,commission bordereau 2
+GL000644,2026Q4,2026-12-31,6400,Broker commissions,expense,D,783739.80,DISTRIBUTION,COMLIAB,,commission bordereau 3
+GL000645,2026Q4,2026-12-31,6400,Broker commissions,expense,D,1949625.53,DISTRIBUTION,MOTOR,,commission bordereau 1
+GL000646,2026Q4,2026-12-31,6400,Broker commissions,expense,D,1848478.38,DISTRIBUTION,MOTOR,,commission bordereau 2
+GL000647,2026Q4,2026-12-31,6400,Broker commissions,expense,D,601896.09,DISTRIBUTION,MOTOR,,commission bordereau 3
+GL000648,2026Q4,2026-12-31,6400,Broker commissions,expense,D,1368894.91,DISTRIBUTION,PROPERTY,,commission bordereau 1
+GL000649,2026Q4,2026-12-31,6400,Broker commissions,expense,D,2387769.00,DISTRIBUTION,PROPERTY,,commission bordereau 2
+GL000650,2026Q4,2026-12-31,6400,Broker commissions,expense,D,1643336.09,DISTRIBUTION,PROPERTY,,commission bordereau 3
+GL000651,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,56039.14,ACTUARIAL,,,
+GL000652,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,276769.21,CLAIMS,,,
+GL000653,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,155224.40,CORPORATE,,,
+GL000654,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,313445.97,DISTRIBUTION,,,
+GL000655,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,80457.89,FACILITIES,,,
+GL000656,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,60165.60,HR,,,
+GL000657,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,38135.37,INVESTMENTS,,,
+GL000658,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,85090.18,IT,,,
+GL000659,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,22977.93,LEGAL,,,
+GL000660,2026Q4,2026-12-31,6500,Other administrative expenses,expense,D,218897.90,OPERATIONS,,,

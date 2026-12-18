@@ -29,3 +29,15 @@ class ValuationTieOutError(ControlError):
 
 class BridgeTieOutError(ControlError):
     """Combined ratio walk or multi-period profit conservation does not tie (CTL-07, CTL-08)."""
+
+
+class CommentaryGroundingError(ControlError):
+    """AI-drafted commentary cites a figure that is not in the audited fact pack (governance gate)."""
+
+    control_id = "GOV-01"
+
+
+class ReclassificationProposalError(ControlError):
+    """An AI-proposed cost-centre reclassification is invalid or breaks expense conservation (governance gate)."""
+
+    control_id = "GOV-02"

@@ -6,7 +6,7 @@
 [![GitBook Docs](https://shields.io)](https://gitbook.com)
 [![License: MIT](https://shields.io)](LICENSE)
 
-An open-source, deterministic Python pipeline—paired with a human-in-the-loop AI governance agent—that accelerates the Property & Casualty (P&C) financial close by reconciling **Local GAAP (Swiss CO / FINMA-RS 2008/44) Combined Ratios** with **IFRS 17 Insurance Service Results** in a single computational pass.
+An open-source, deterministic Python pipeline—paired with a human-in-the-loop AI governance agent—that accelerates the Property & Casualty (P&C) financial close by reconciling **Local GAAP (Swiss statutory accounts) Combined Ratios** with **IFRS 17 Insurance Service Results** in a single computational pass.
 
 > **Architectural Scope Note:** While [`Prism-CSM`](https://github.com) models long-duration Life portfolios under the IFRS 17 General Measurement Model (GMM), **`prism-pc-bridge`** is purpose-built for **P&C portfolios** under the **Premium Allocation Approach (PAA, IFRS 17.53–59)** and discounted **Liability for Incurred Claims (LIC)**. It integrates directly with [`Prism-17`](https://github.com) for General Ledger (GL) expense attribution (IFRS 17 B65–B66).
 

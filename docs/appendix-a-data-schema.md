@@ -1,9 +1,9 @@
 # Appendix A. Data schema
 
-The close consumes four CSV files in `data/synthetic/`, written by `python -m prism_pc.data_generator` and loaded by
-`prism_pc.ingestion.load_inputs`, which raises if a file or a required column is missing. All files are UTF-8, comma
-separated, with `\n` line endings, and amounts in CHF with two decimals. Replacing the synthetic files with real extracts
-that follow this contract is the only change needed to run the close on other data.
+The close reads four CSV files in `data/synthetic/`. `python -m prism_pc.data_generator` writes them, and
+`prism_pc.ingestion.load_inputs` loads them and stops with an error if a file or a required column is missing. All files
+are UTF-8 and comma separated, with `\n` line endings and CHF amounts to two decimals. To run the close on other data,
+replace the synthetic files with real extracts in the same format. Nothing else needs to change.
 
 <!-- BEGIN GENERATED: data-files -->
 | File | Rows | Columns |
@@ -14,9 +14,9 @@ that follow this contract is the only change needed to run the close on other da
 | `data/synthetic/snb_yield_curves.csv` | 96 | 6 |
 <!-- END GENERATED: data-files -->
 
-Columns marked **required** are checked by `ingestion.REQUIRED_COLUMNS`; the others are carried for audit trail.
+`ingestion.REQUIRED_COLUMNS` checks the columns marked **required**. The others are kept for the audit trail.
 
-## A.1 `gl_postings_q1_q4.csv` – General Ledger postings
+## A.1 `gl_postings_q1_q4.csv`: General Ledger postings
 
 One row per posting, all ledger quarters (back-book and reported year).
 
@@ -47,10 +47,11 @@ One row per posting, all ledger quarters (back-book and reported year).
 | `6400` | expense | Broker commissions | Step-down input (cost centre `DISTRIBUTION`); also the B65(e) allocation key and the Local GAAP DAC base |
 | `6500` | expense | Other administrative expenses | Step-down input $\mathbf{g}$ |
 
-**Validation.** Every `expense` posting must name one of the ten cost centres in `assumptions.COST_CENTERS`, otherwise
-`TrialBalanceError` is raised (CTL-01). For each quarter, debits must equal credits within the CHF tolerance.
+**Validation.** Every `expense` posting must name one of the ten cost centres in `assumptions.COST_CENTERS`. If one does
+not, the run stops with `TrialBalanceError` (CTL-01). In each quarter, debits must equal credits within the CHF
+tolerance.
 
-## A.2 `cost_center_drivers.csv` – allocation drivers
+## A.2 `cost_center_drivers.csv`: allocation drivers
 
 One row per quarter, stage, sender and receiver.
 
@@ -65,10 +66,10 @@ One row per quarter, stage, sender and receiver.
 
 **Rules enforced downstream.** A `step_down` sender may only send to centres after it in the step-down order
 (CTL-02 rejects any weight on or above the diagonal of $\mathbf{W}$). Every sender's weights, across `step_down` and
-`classification`, must sum to one (CTL-02). The `B65_ACQ` bucket has no `lob_allocation` rows: it is allocated on the
-commissions in the GL.
+`classification`, must sum to one (CTL-02). The `B65_ACQ` bucket has no `lob_allocation` rows, because it is allocated
+on the commissions in the GL.
 
-## A.3 `claims_triangles.csv` – paid and incurred triangles
+## A.3 `claims_triangles.csv`: paid and incurred triangles
 
 | Column | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
@@ -79,13 +80,13 @@ commissions in the GL.
 | `paid_cum` | decimal | yes | Cumulative paid claims |
 | `incurred_cum` | decimal | yes | Cumulative paid plus case reserves |
 
-The valuation fits Chain-Ladder and Mack on the `annual` paid triangle (ten accident years before the ledger window,
-upper-left triangle only). The `quarterly` rows record the development of the ledger accident quarters for review;
-the paid amounts in them reconcile to the claims postings of account `4000`.
+The valuation fits Chain-Ladder and Mack on the `annual` paid triangle: the ten accident years before the ledger window,
+upper-left triangle only. The `quarterly` rows record how the ledger accident quarters developed, for review. Their paid
+amounts reconcile to the claims postings on account `4000`.
 
-## A.4 `snb_yield_curves.csv` – discount curves
+## A.4 `snb_yield_curves.csv`: discount curves
 
-A synthetic CHF curve in the style of a central-bank risk-free spot curve, not published SNB data.
+A synthetic CHF curve shaped like a central-bank risk-free spot curve. It is not published SNB data.
 
 | Column | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
@@ -101,7 +102,7 @@ checks that the resulting discount factors are in $(0, 1]$ and decrease with ten
 
 ## A.5 Outputs
 
-`python -m prism_pc.bridge_reconciler` writes to `outputs/` (not committed; uploaded as a CI artefact):
+`python -m prism_pc.bridge_reconciler` writes to `outputs/`. The folder is not committed. CI uploads it as an artefact.
 
 | File | Content |
 | :-- | :-- |

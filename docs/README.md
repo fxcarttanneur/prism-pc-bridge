@@ -1,13 +1,11 @@
 # Welcome to Prism-PC-Bridge
 
-Prism-PC-Bridge is an open-source Python pipeline that closes a P&C insurer's books on two bases at once, the Swiss
-statutory accounts (Local GAAP) and IFRS 17 under the Premium Allocation Approach (PAA), and explains the difference
-between the two Combined Ratios with an exact, audited walk. Reconciliation stops being a forensic exercise after the
-close and becomes a by-product of the calculation.
+Prism-PC-Bridge is an open-source Python pipeline that closes a P&C insurer's books on two bases in one run: the Swiss
+statutory accounts (Local GAAP) and IFRS 17 under the Premium Allocation Approach (PAA). It explains the gap between the
+two Combined Ratios step by step, so nobody has to reconstruct it by hand after the close.
 
-These pages are the methodology and control documentation, written for reviewers, actuaries and auditors who need to
-understand, re-perform or challenge the dual-ledger close: the Local GAAP Combined Ratio on one side, the IFRS 17 PAA
-insurance service result on the other, and the exact walk between them.
+These pages describe the method and the controls. They are written for reviewers, actuaries and auditors who need to
+understand the close, re-perform it or challenge it.
 
 ## Where to start
 
@@ -22,15 +20,15 @@ insurance service result on the other, and the exact walk between them.
 | See the results of the synthetic FY2026 close | [7. Case study](07-q1-q4-case-study.md) |
 | Re-perform a control | [Appendix B. Control assertions](appendix-b-control-assertions.md) |
 
-Chapter 6 (AI governance controls) is maintained together with the governance workflow and is not part of this set.
+Chapter 6 (AI governance controls) lives with the governance workflow and is not part of these pages.
 
 ## Single source of truth
 
-No financial figure in these pages is typed by hand. Every table and code block between
-`<!-- BEGIN GENERATED: … -->` and `<!-- END GENERATED: … -->` markers is rendered by
-[`src/prism_pc/docs_figures.py`](../src/prism_pc/docs_figures.py) from a close run on the committed synthetic data, and
-`tests/test_docs.py` fails CI if any of them is stale or if a figure appears in the prose outside those markers. To
-refresh the figures after a change to the code or the assumptions:
+Nobody types the financial figures in these pages. Every table and code block between
+`<!-- BEGIN GENERATED: … -->` and `<!-- END GENERATED: … -->` markers comes from
+[`src/prism_pc/docs_figures.py`](../src/prism_pc/docs_figures.py), which renders it from a close run on the committed
+synthetic data. `tests/test_docs.py` fails CI if a block is out of date or if a figure appears in the text outside the
+markers. To refresh the figures after you change the code or the assumptions:
 
 ```bash
 python -m prism_pc.data_generator
@@ -48,8 +46,8 @@ python -m prism_pc.docs_figures --check  # what CI runs (through pytest)
   [Appendix C](appendix-c-references.md) for the regulatory sources.
 * `t` is a quarter index. Quarters `1 … N_PERIODS` are the ledger quarters (a 2025 back-book plus the reported 2026
   year); later quarters are projected run-off, labelled `RO09`, `RO10`, … in the outputs.
-* Symbols follow the README; code identifiers are given in `monospace` next to them so that every quantity can be found
-  in `outputs/dual_ledger_projection.csv`.
+* Symbols follow the README. The matching code name is given next to each symbol in `monospace`, so you can find every
+  quantity in `outputs/dual_ledger_projection.csv`.
 
 ## Links
 

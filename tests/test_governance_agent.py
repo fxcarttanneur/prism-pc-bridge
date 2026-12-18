@@ -243,3 +243,12 @@ def test_claude_code_found_in_native_install_folder(monkeypatch: pytest.MonkeyPa
     exe.parent.mkdir(parents=True)
     exe.write_text("", encoding="utf-8")
     assert G.claude_code_path() == str(exe)
+
+
+def test_long_headline_is_rejected(close: CloseResult, facts: dict[str, G.Fact]) -> None:
+    draft = G.offline_draft()
+    draft["headline"] = " ".join(["word"] * (G.MAX_HEADLINE_WORDS + 1))
+    with pytest.raises(CommentaryGroundingError, match="headline"):
+        G.validate_draft(draft, facts, close)
+    draft["headline"] = f"IFRS 17 lowers the {FY} Combined Ratio to {{{{TOTAL.{FY}.cr_ifrs17}}}}"
+    G.validate_draft(draft, facts, close)

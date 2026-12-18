@@ -1,8 +1,8 @@
 # 2. Combined Ratio bridge mathematics
 
-This chapter defines the two Combined Ratios as they are computed in `src/prism_pc/bridge_reconciler.py`, derives the
-exact additive walk between them (README §2.2) and proves the multi-period profit conservation identity (README §2.4).
-The proofs are what CTL-07 and CTL-08 re-perform numerically at every close.
+This chapter defines the two Combined Ratios as `src/prism_pc/bridge_reconciler.py` computes them, derives the walk
+between them and proves that profit is conserved over the full run-off. CTL-07 and CTL-08 check these results with
+numbers at every close.
 
 ## 2.1 Notation
 
@@ -31,15 +31,15 @@ refer to columns of the valuation ledger (`ValuationResult.ledger`, written to `
 | $ISE_t$ | `ise` | Insurance service expenses, $C_t + E^{\text{maint}}_t + E^{\text{acq}}_t + \Delta RA_t + \Delta LC_t$ |
 | $ISR_t$ | `isr` | Insurance service result, $R_t - ISE_t$ |
 
-Investment management expenses (`E_invest`) are reported in the investment result under both ledgers and therefore sit
-outside both Combined Ratios and both sides of the conservation identity.
+Both ledgers report investment management expenses (`E_invest`) in the investment result. They are therefore outside
+both Combined Ratios and both sides of the conservation identity.
 
 ## 2.2 The two Combined Ratios
 
 $$CR^{\text{LGAAP}}_t = \frac{L_t + M_t + D_t}{P_t}, \qquad CR^{\text{IFRS 17}}_t = \frac{ISE_t}{R_t} = \frac{C_t + E^{\text{maint}}_t + E^{\text{acq}}_t + \Delta RA_t + \Delta LC_t}{P_t + \Delta^{\text{rev}}_t}.$$
 
-For the full year the numerators and denominators are summed over the four reported quarters before dividing, so the
-full-year ratio is premium-weighted, not an average of quarterly ratios (`compute_bridge`).
+For the full year, numerators and denominators are summed over the four quarters before dividing. The full-year ratio
+is therefore weighted by premium rather than an average of the quarterly ratios (`compute_bridge`).
 
 ## 2.3 Exact additive bridge
 
@@ -61,33 +61,33 @@ $$ISE_t - (L_t + M_t + D_t) = (E^{\text{maint}}_t - M_t) + (E^{\text{acq}}_t - D
 
 which, divided by $P_t$, gives the four drivers. The second bracket is $\varepsilon_{\text{denom}}$ by definition. $\square$
 
-The identity has no residual and does not depend on the order in which the drivers are applied: each driver is a CHF
-difference over the same denominator, and all of the denominator effect is collected in one term. That is why the walk
-is *additive* and not a sequential attribution whose steps would change with their order.
+The identity leaves no residual, and the order of the drivers does not matter. Each driver is a CHF difference over the
+same denominator, and the whole denominator effect sits in one term. A sequential attribution would give different
+steps in a different order. This walk does not.
 
 **What each driver contains.**
 
-* $\Delta_{\text{Exp}}$: since $M_t = E^{\text{maint}}_t + E^{66}_t$, the numerator is exactly $-E^{66}_t$. The driver is
-  always non-positive and equals the B66 overhead ratio with the sign reversed.
+* $\Delta_{\text{Exp}}$: because $M_t = E^{\text{maint}}_t + E^{66}_t$, the numerator is exactly $-E^{66}_t$. The driver is
+  never positive. It is the B66 overhead ratio with the sign reversed.
 * $\Delta_{\text{DAC}}$: $E^{\text{acq}}_t - D_t$. For a line that defers IACF, IFRS 17 amortises *all* acquisition cash
-  flows on the revenue pattern, whereas Local GAAP defers only commissions, pro rata, and expenses the rest; for Property
-  (IFRS 17.59(a) elected) IFRS 17 expenses everything when incurred and Local GAAP still defers commissions. The driver
-  is a pure timing difference: it sums to zero over the life of each cohort (section 2.5).
+  flows on the revenue pattern, while Local GAAP defers only commissions, pro rata, and expenses the rest. For Property,
+  which elects IFRS 17.59(a), IFRS 17 expenses everything when incurred and Local GAAP still defers commissions. The
+  driver is purely a matter of timing and sums to zero over the life of each cohort (section 2.5).
 * $\Delta_{\text{Disc}}$: $C_t - L_t = (V^{\text{disc}}_t - V^{\text{disc}}_{t-1}) - (V^{\text{nom}}_t - V^{\text{nom}}_{t-1}) - I_t$.
-  New claims enter IFRS 17 at their present value; the unwind and the effect of rate changes leave the insurance service
-  result as IFIE. Unlike the other drivers this is mainly a *presentation* difference rather than a timing one: over the
-  life of the book $\sum_t (C_t - L_t) = -\sum_t I_t$, because the discount that IFRS 17 takes off incurred claims comes
-  back through IFIE, outside the Combined Ratio. In the synthetic close the driver is negative in every quarter and fades
-  as the reserves run off.
+  New claims enter IFRS 17 at their present value. The unwind and the effect of rate changes leave the insurance
+  service result and go to IFIE. This driver is mostly about presentation, not timing. Over the life of the book
+  $\sum_t (C_t - L_t) = -\sum_t I_t$: the discount that IFRS 17 takes off incurred claims comes back through IFIE,
+  outside the Combined Ratio. In the synthetic close the driver is negative in every quarter and shrinks as the reserves
+  run off.
 * $\Delta_{\text{RA/LC}}$: the change in the Risk Adjustment (presented wholly in the insurance service result,
   IFRS 17.81) and in the Loss Component.
-* $\varepsilon_{\text{denom}}$: zero when the revenue pattern equals the pro rata pattern (Motor and Commercial
-  Liability, whose risk is flat across seasons), non-zero for seasonal Property.
+* $\varepsilon_{\text{denom}}$: zero when revenue follows the pro rata pattern, as for Motor and Commercial Liability,
+  whose risk is the same in every season. It is not zero for Property, whose risk is seasonal.
 
 ## 2.4 The CHF numerator walk
 
-CTL-07 also checks the identity in CHF, independently of the ratios, because a ratio check alone could be passed by
-offsetting errors in numerator and denominator:
+CTL-07 also checks the identity in CHF, separately from the ratios. A check on ratios alone could pass with errors in
+the numerator and denominator that cancel out:
 
 $$ISE_t - (L_t + M_t + D_t) = \underbrace{(E^{\text{maint}}_t - M_t)}_{\texttt{chf\_exp}} + \underbrace{(E^{\text{acq}}_t - D_t)}_{\texttt{chf\_dac}} + \underbrace{(C_t - L_t)}_{\texttt{chf\_disc}} + \underbrace{(\Delta RA_t + \Delta LC_t)}_{\texttt{chf\_ra\_lc}}.$$
 
@@ -112,8 +112,8 @@ Define the Local GAAP underwriting result and the comparable IFRS 17 result
 
 $$U^{\text{LGAAP}}_t = P_t - L_t - M_t - D_t \quad (\texttt{uw\_result\_lgaap}), \qquad U^{\text{IFRS}}_t = ISR_t - I_t - E^{66}_t \quad (\texttt{ifrs\_result\_ex\_b66}).$$
 
-$U^{\text{IFRS}}_t$ is the insurance service result plus insurance finance income less the overhead that IFRS 17 presents
-outside the insurance service result, so that both results carry the same cost base.
+$U^{\text{IFRS}}_t$ is the insurance service result plus insurance finance income, less the overhead that IFRS 17
+presents outside the insurance service result. Both results then carry the same costs.
 
 **Proposition 2.** Let $T$ be the run-off horizon (`HORIZON`), at which every claim is paid and every balance
 ($V^{\text{nom}}$, $V^{\text{disc}}$, $RA$, $LC$, LRC, IACF asset, DAC) is nil, with all opening balances nil at $t = 0$.
@@ -133,21 +133,21 @@ term in turn.
    $\sum_t \Delta^{\text{rev}}_t = 0$.
 2. *Claims.* $C_t + I_t = Q_t + V^{\text{disc}}_t - V^{\text{disc}}_{t-1}$ and $L_t = Q_t + V^{\text{nom}}_t - V^{\text{nom}}_{t-1}$.
    Both telescope: $\sum_t (C_t + I_t - L_t) = (V^{\text{disc}}_T - V^{\text{disc}}_0) - (V^{\text{nom}}_T - V^{\text{nom}}_0) = 0$.
-3. *Acquisition.* Under IFRS 17 each cohort's acquisition cash flows are amortised with weights that sum to one (or
-   expensed at once); under Local GAAP commissions are amortised with weights that sum to one and the rest is expensed.
+3. *Acquisition.* Under IFRS 17, each cohort's acquisition cash flows are amortised with weights that sum to one, or
+   expensed at once. Under Local GAAP, commissions are amortised with weights that sum to one and the rest is expensed.
    Both therefore sum to $\sum_t A_t$, and $\sum_t (E^{\text{acq}}_t - D_t) = 0$.
 4. *Margins.* $\sum_t \Delta RA_t = RA_T - RA_0 = 0$ and $\sum_t \Delta LC_t = LC_T - LC_0 = 0$.
 
-Every term vanishes, which proves the proposition. $\square$
+Every term is zero, which proves the proposition. $\square$
 
-Two remarks matter for review:
+Two remarks for reviewers:
 
 * The proof does not depend on the discount curve, the Mack coefficient of variation, the expense run-rates or the
-  revenue pattern: any valuation choice moves profit *between* periods, never in or out of the total. A breach of CTL-08
-  therefore always signals a broken accounting identity (a balance that does not run off, a double-counted flow), never a
-  modelling choice. `tests/test_bridge_conservation.py` re-values the book under parallel curve shocks to check this.
-* The identity holds over the full run-off, not within a year. Within FY2026 the two results differ materially;
-  that difference is exactly the stock of timing differences still on the balance sheet at year end.
+  revenue pattern. A valuation choice can move profit between periods but cannot change the total. If CTL-08 fails, an
+  accounting identity is broken (a balance that does not run off, a flow counted twice), not a modelling choice.
+  `tests/test_bridge_conservation.py` re-values the book under parallel curve shocks to check this.
+* The identity holds over the full run-off, not within a year. Within FY2026 the two results differ materially. The
+  difference is exactly the timing differences still on the balance sheet at year end.
 
 <!-- BEGIN GENERATED: conservation -->
 | CHF m | FY2026 Local GAAP | FY2026 IFRS 17 (ISR + IFIE − B66) | Full run-off (51 quarters) Local GAAP | Full run-off IFRS 17 |
@@ -161,5 +161,5 @@ Two remarks matter for review:
 ## 2.6 Tolerances
 
 Ratios are compared with `TOL_RATIO = 1e-6` (one hundredth of a basis point) and CHF amounts with `TOL_CHF = 1e-6`,
-both defined in `src/prism_pc/assumptions.py`. Inputs are posted in cents, and every identity above is exact in real
-arithmetic, so the only residual is floating-point rounding, several orders of magnitude below the tolerance.
+both set in `src/prism_pc/assumptions.py`. Inputs are posted in cents and every identity above is exact, so the only
+residual is floating-point rounding, several orders of magnitude below the tolerance.

@@ -5,17 +5,16 @@
 [![CI Close Pipeline](https://github.com/fxcarttanneur/prism-pc-bridge/actions/workflows/monthly_close.yml/badge.svg)](https://github.com/fxcarttanneur/prism-pc-bridge/actions/workflows/monthly_close.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Prism-PC-Bridge is an open-source Python pipeline that closes a Property & Casualty insurer's books on two bases in a
-single deterministic pass: the **Local GAAP Combined Ratio** of the Swiss statutory accounts and the **IFRS 17
-insurance service result** under the Premium Allocation Approach. It explains the difference between the two with an
-exact, audited walk, so reconciliation becomes a by-product of the calculation instead of a manual exercise after the
-close.
+Prism-PC-Bridge is an open-source Python pipeline for Property & Casualty insurers that report on two bases. In one
+run it closes the books under the Swiss statutory accounts (the **Local GAAP Combined Ratio**) and under IFRS 17 with
+the Premium Allocation Approach (the **insurance service result**). It also explains the gap between the two, step by
+step, so the reconciliation comes out of the close instead of being rebuilt by hand afterwards.
 
-P&C insurers that report on both bases steer the business on the Local GAAP Combined Ratio, while their group and
-investors read IFRS 17. Finance and Actuarial teams typically compute each effect in a separate spreadsheet and rebuild
-the "Combined Ratio walk" at quarter end: expense boundaries (IFRS 17 B65-B66), acquisition cost timing, claims
-discounting, and Risk Adjustment and Loss Component movements. That reconstruction is a three-to-five-day bottleneck
-after the figures are otherwise final; the pipeline is built to fold it into the close itself.
+Insurers in this position usually steer the business on the Local GAAP Combined Ratio, while the group and investors
+read IFRS 17. At quarter end, Finance and Actuarial teams rebuild the "Combined Ratio walk" from separate spreadsheets:
+the expense boundary (IFRS 17 B65-B66), the timing of acquisition costs, claims discounting, and movements in the Risk
+Adjustment and Loss Component. That work typically takes three to five days after the figures are otherwise final.
+This pipeline does it as part of the close.
 
 > **Scope:** [Prism-CSM](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) models long-duration Life
 > portfolios under the IFRS 17 General Measurement Model. Prism-PC-Bridge is built for **P&C portfolios** under the
@@ -23,15 +22,15 @@ after the figures are otherwise final; the pipeline is built to fold it into the
 > general-ledger expense attribution follows [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
 > (IFRS 17 B65-B66).
 
-> **Status:** working prototype on synthetic data: deterministic dual-ledger close, exact Combined Ratio walk, eight
-> control gates, Audit Pack, AI-drafted commentary behind a human review gate, documentation generated from the code
-> and a browser notebook.
+> **Status:** a working prototype on synthetic data. It has the dual-ledger close, the Combined Ratio walk, eight
+> control gates, an Audit Pack, AI-drafted commentary that a person reviews, documentation generated from the code and
+> a notebook that runs in the browser.
 
 ## Design principle
 
-Deterministic, auditable maths (expense allocation, valuation, the walk and every control) is kept strictly apart from
-the AI agent, which only *drafts* commentary and *proposes* reclassifications. The model never types a figure, and
-nothing it writes reaches the books without a human approving a pull request.
+The calculations (expense allocation, valuation, the walk and every control) are plain, repeatable code. The AI agent
+sits outside them: it can draft commentary and suggest reclassifications, nothing more. It never types a figure, and
+nothing it writes is used until a person approves a pull request.
 
 ## Quick start
 
@@ -42,25 +41,26 @@ python -m prism_pc.bridge_reconciler       # dual-ledger close, CR walk, CTL-01.
 pytest
 ```
 
-The full close runs in about a second and writes its results and the Audit Pack to `outputs/`.
+The close takes about a second. Results and the Audit Pack go to `outputs/`.
 
 ## Run in your browser
 
 [**Open the notebook**](https://fxcarttanneur.github.io/prism-pc-bridge/lab/index.html?path=01_pc_combined_ratio_walk.ipynb):
-Python runs in the page (JupyterLite and Pyodide), so there is nothing to install and no data leaves the browser.
+Python runs inside the web page (JupyterLite and Pyodide). You install nothing, and no data leaves your browser.
 
 | Notebook | What it shows |
 |---|---|
 | `01_pc_combined_ratio_walk` | the FY2026 close and its eight control gates, the Combined Ratio walk by quarter and by line, the Commercial Liability Loss Component, multi-period profit conservation and the control evidence |
 
-The same notebook is in [`notebooks/`](notebooks/) for a local Jupyter (`pip install -e ".[notebooks]"`), and CI runs it
-on every push. The site is rebuilt and published to GitHub Pages by `.github/workflows/jupyterlite.yml` on every push to
-`main` (`lite/build.sh` builds it locally).
+The same notebook is in [`notebooks/`](notebooks/) if you prefer a local Jupyter (`pip install -e ".[notebooks]"`). CI
+runs it on every push. `.github/workflows/jupyterlite.yml` rebuilds the site and publishes it to GitHub Pages on every
+push to `main`, and `lite/build.sh` builds it locally.
 
 ## The synthetic insurer
 
-A Swiss P&C insurer writing **CHF 500M gross written premium** a year across three lines, closed quarter by quarter
-over 2026 on top of a 2025 back-book, then projected in run-off until every claim is paid.
+The data describes a Swiss P&C insurer that writes **CHF 500M gross written premium** a year in three lines. The
+pipeline closes 2026 quarter by quarter on top of a 2025 back-book, then runs the portfolio off until every claim is
+paid.
 
 | Line | 2026 GWP | Profile | What it isolates |
 |---|---|---|---|
@@ -70,9 +70,10 @@ over 2026 on top of a 2025 back-book, then projected in run-off until every clai
 
 **Built-in scenario for the case study**
 
-- Q3 2026: an IT and Claims cost-centre inflation shock, whose maintenance cost lands mainly on Commercial Liability.
-- Q4 2026: a drop in the CHF yield curve.
-- Together they make Commercial Liability onerous, so a Loss Component is recognised and later fully reversed.
+- In Q3 2026, costs in the IT and Claims cost centres jump. Most of the extra maintenance cost lands on Commercial
+  Liability.
+- In Q4 2026, the CHF yield curve falls.
+- Together these make Commercial Liability onerous. A Loss Component is recognised and later fully reversed.
 
 ## Input files (`data/synthetic/`)
 
@@ -87,13 +88,13 @@ The columns are specified in [Appendix A](docs/appendix-a-data-schema.md).
 
 ## How the bridge works
 
-**Two Combined Ratios.** For period $t$, Local GAAP works on an undiscounted, nominal basis; IFRS 17 (PAA) divides
+**Two Combined Ratios.** For period $t$, Local GAAP uses undiscounted, nominal amounts. IFRS 17 (PAA) divides
 insurance service expenses by insurance revenue:
 
 $$CR_{\text{LGAAP}, t} = \frac{L_{\text{LGAAP}, t} + E_{\text{LGAAP}, t}}{P_{\text{earned}, t}} \qquad CR_{\text{IFRS 17}, t} = \frac{C_{\text{inc}, t}^{\text{disc}} + E_{\text{B65}, t}^{\text{maint}} + E_{\text{B65}, t}^{\text{acq}} + \Delta RA_t + \Delta LC_t}{P_{\text{earned}, t} + \Delta_{\text{rev}, t}}$$
 
-**The walk.** The spread $\Delta CR_t = CR_{\text{IFRS 17}, t} - CR_{\text{LGAAP}, t}$ splits exactly into four drivers
-plus a denominator term:
+**The walk.** The gap $\Delta CR_t = CR_{\text{IFRS 17}, t} - CR_{\text{LGAAP}, t}$ splits exactly into four drivers
+and one term for the change of denominator:
 
 | Step | Driver | IFRS 17 |
 |---|---|---|
@@ -103,17 +104,18 @@ plus a denominator term:
 | $\Delta_{\text{RA/LC}}$ | Risk Adjustment and Loss Component movements | 37, 57-58 |
 | $\varepsilon_{\text{denom}}$ | re-basing from earned premium to insurance revenue | B126 |
 
-**Expense attribution (`src/prism_pc/expense_adapter.py`).** Ledger postings $\mathbf{g}$ go through a two-stage
-step-down into IFRS 17 buckets, $\mathbf{e} = \mathbf{B}(\mathbf{I} - \mathbf{W})^{-1}\mathbf{M}\mathbf{g}$: $\mathbf{M}$
-maps accounts to cost centres, $\mathbf{W}$ reallocates support pools (IT, HR, Facilities, Actuarial, Legal) with
-spectral radius below 1, and $\mathbf{B}$ separates B65(e) acquisition, B65 maintenance and claims handling, B66
-non-attributable overhead and investment expenses.
+**Expense attribution (`src/prism_pc/expense_adapter.py`).** Ledger postings $\mathbf{g}$ are allocated to IFRS 17
+buckets in two steps, $\mathbf{e} = \mathbf{B}(\mathbf{I} - \mathbf{W})^{-1}\mathbf{M}\mathbf{g}$. $\mathbf{M}$ maps
+accounts to cost centres. $\mathbf{W}$ passes the cost of the support pools (IT, HR, Facilities, Actuarial, Legal) on to
+the other pools, and its spectral radius must be below 1. $\mathbf{B}$ splits the result into B65(e) acquisition, B65
+maintenance and claims handling, B66 non-attributable overhead, and investment expenses.
 
-**Valuation (`src/prism_pc/pc_valuation.py`).** PAA liability for remaining coverage, Chain-Ladder and Mack LIC on
-current CHF rates, insurance finance income or expense, Risk Adjustment and the onerous-contract test.
+**Valuation (`src/prism_pc/pc_valuation.py`).** This covers the PAA liability for remaining coverage, the LIC from
+Chain-Ladder and Mack discounted at current CHF rates, insurance finance income or expense, the Risk Adjustment and the
+onerous-contract test.
 
-**Profit conservation.** Over the full run-off, cumulative undiscounted underwriting profit is the same on both bases;
-the bridge only moves profit between periods and between lines of the income statement:
+**Profit conservation.** Over the full run-off, total undiscounted underwriting profit is the same on both bases. The
+bridge only moves profit between periods and between lines of the income statement:
 
 $$\sum_{t=1}^{T} \left( P_{\text{earned}, t} - L_{\text{LGAAP}, t} - E_{\text{LGAAP}, t} \right) \equiv \sum_{t=1}^{T} \left( ISR_t + IFIE_t - E_{\text{B66}, t} \right)$$
 
@@ -121,7 +123,7 @@ The full derivation is in [Combined Ratio bridge mathematics](docs/02-combined-r
 
 ## Control gates (`src/prism_pc/controls.py`)
 
-Every close enforces eight assertions before it releases a figure:
+Every close must pass eight checks before any figure is released:
 
 | Control | Stage | Rule | On failure |
 |---|---|---|---|
@@ -134,27 +136,27 @@ Every close enforces eight assertions before it releases a figure:
 | CTL-07 | Waterfall bridge | $CR_{\text{LGAAP}} + \sum \Delta = CR_{\text{IFRS 17}}$ for every line and period | `BridgeTieOutError` |
 | CTL-08 | Multi-period invariance | cumulative profit over the full run-off is the same on both bases | CI test suite fails |
 
-Each control is specified so that it can be re-performed in
-[Appendix B](docs/appendix-b-control-assertions.md).
+[Appendix B](docs/appendix-b-control-assertions.md) specifies each control in enough detail for an auditor to
+re-perform it.
 
 ## AI governance agent (`src/prism_pc/governance_agent.py`)
 
-The agent drafts the CFO Combined Ratio Walk commentary from the audited close and can propose cost-centre
-reclassifications. The model never types a figure: it cites fact keys that code fills in, a deterministic gate rejects
-anything else, and every proposed reclassification is re-run through the control gates before a human sees it. The
-draft lands in `governance/` through a pull request, never directly on `main`.
+The agent drafts the CFO's Combined Ratio walk commentary from the audited close and can suggest cost-centre
+reclassifications. It never types a figure. It refers to figures by name, code fills in the audited values, and a check
+rejects any draft that does otherwise. Each suggested reclassification is run through the control gates before anyone
+sees it. The draft goes into `governance/` through a pull request, never straight onto `main`.
 
-It runs on your own machine by default, through the [Claude Code](https://code.claude.com) command-line tool and your
-Claude sign-in, so it needs no API key or API credits:
+By default it runs on your own computer through the [Claude Code](https://code.claude.com) command-line tool and your
+Claude sign-in, so you need no API key or API credits:
 
 ```bash
 python -m prism_pc.governance_agent            # Claude Code if installed and signed in, else the template draft
 python -m prism_pc.governance_agent --verify   # re-check the draft against a fresh close
 ```
 
-Sign the command-line tool in once (run `claude`, then `/login`), then commit `governance/` on a branch and open a pull
-request. `--engine offline` writes the template draft without a model; `--engine api` uses the paid Claude API
-(`pip install -e ".[ai]"` and `ANTHROPIC_API_KEY`).
+Sign the command-line tool in once (run `claude`, then type `/login`). After a run, commit `governance/` on a branch
+and open a pull request. `--engine offline` writes the template draft without a model. `--engine api` uses the paid
+Claude API (`pip install -e ".[ai]"` and `ANTHROPIC_API_KEY`).
 
 ## Workflows (`.github/workflows/`)
 
@@ -166,11 +168,11 @@ request. `--engine offline` writes the template draft without a model; `--engine
 
 ## Documentation
 
-The documentation is published as a site on GitBook:
+The documentation is on GitBook:
 **[https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge)**.
-New here? Start with [Getting started](docs/getting-started.md), which takes you from nothing to an audited close, in the
-browser or locally. The same pages are in [`docs/`](docs/). No figure in them is typed by hand: every table is rendered
-from a close run by `src/prism_pc/docs_figures.py`, and CI fails if one is stale.
+If you are new, start with [Getting started](docs/getting-started.md). It takes you to a first audited close, in the
+browser or on your computer. The same pages are in [`docs/`](docs/). Nobody types the figures in them:
+`src/prism_pc/docs_figures.py` renders every table from a close run, and CI fails if one is out of date.
 
 - [Executive summary](docs/01-executive-summary.md): the problem and the approach
 - [Combined Ratio bridge mathematics](docs/02-combined-ratio-bridge-math.md): the walk and the profit conservation proof
@@ -193,7 +195,7 @@ from a close run by `src/prism_pc/docs_figures.py`, and CI fails if one is stale
 
 ## How to cite
 
-Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button gives them in APA and
+Citation details are in [`CITATION.cff`](CITATION.cff). GitHub's "Cite this repository" button gives them in APA and
 BibTeX. Each GitHub release will be archived on Zenodo with a DOI.
 
 ## Author

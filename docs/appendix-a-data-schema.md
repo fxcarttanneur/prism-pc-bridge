@@ -40,12 +40,12 @@ One row per posting, all ledger quarters (back-book and reported year).
 | `1020` | cash | Bank | Balancing leg; trial balance only |
 | `3000` | premium | Gross written premiums | Written premium per line and quarter |
 | `4000` | claims | Claims paid | Paid claims per line, quarter and accident quarter |
-| `6000` | expense | Salaries and social charges | Step-down input $\mathbf{g}$ |
-| `6100` | expense | IT licences and cloud services | Step-down input $\mathbf{g}$ |
-| `6200` | expense | Rent and facilities | Step-down input $\mathbf{g}$ |
-| `6300` | expense | Professional and legal fees | Step-down input $\mathbf{g}$ |
+| `6000` | expense | Salaries and social charges | Step-down input $$\mathbf{g}$$ |
+| `6100` | expense | IT licences and cloud services | Step-down input $$\mathbf{g}$$ |
+| `6200` | expense | Rent and facilities | Step-down input $$\mathbf{g}$$ |
+| `6300` | expense | Professional and legal fees | Step-down input $$\mathbf{g}$$ |
 | `6400` | expense | Broker commissions | Step-down input (cost centre `DISTRIBUTION`); also the B65(e) allocation key and the Local GAAP DAC base |
-| `6500` | expense | Other administrative expenses | Step-down input $\mathbf{g}$ |
+| `6500` | expense | Other administrative expenses | Step-down input $$\mathbf{g}$$ |
 
 **Validation.** Every `expense` posting must name one of the ten cost centres in `assumptions.COST_CENTERS`. If one does
 not, the run stops with `TrialBalanceError` (CTL-01). In each quarter, debits must equal credits within the CHF
@@ -58,14 +58,14 @@ One row per quarter, stage, sender and receiver.
 | Column | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
 | `quarter` | string | yes | Ledger quarter |
-| `stage` | enum | yes | `step_down` (matrix $\mathbf{W}$), `classification` (matrix $\mathbf{B}$), `lob_allocation` (bucket to line keys) |
+| `stage` | enum | yes | `step_down` (matrix $$\mathbf{W}$$), `classification` (matrix $$\mathbf{B}$$), `lob_allocation` (bucket to line keys) |
 | `sender` | string | yes | Sending cost centre (`step_down`, `classification`) or IFRS 17 bucket (`lob_allocation`) |
 | `receiver` | string | yes | Receiving cost centre, IFRS 17 bucket or line of business |
 | `driver` | string | yes | Driver name: `square_metres`, `headcount`, `service_tickets`, `matter_hours`, `analyst_hours`, `functional_activity_share`, `policies_and_open_claims`, `gross_written_premium`, `invested_reserves` |
 | `units` | decimal | yes | Driver units; normalised per sender, so only proportions matter |
 
 **Rules enforced downstream.** A `step_down` sender may only send to centres after it in the step-down order
-(CTL-02 rejects any weight on or above the diagonal of $\mathbf{W}$). Every sender's weights, across `step_down` and
+(CTL-02 rejects any weight on or above the diagonal of $$\mathbf{W}$$). Every sender's weights, across `step_down` and
 `classification`, must sum to one (CTL-02). The `B65_ACQ` bucket has no `lob_allocation` rows, because it is allocated
 on the commissions in the GL.
 
@@ -98,7 +98,7 @@ A synthetic CHF curve shaped like a central-bank risk-free spot curve. It is not
 | `discount_rate` | decimal | yes | `rf_spot + illiquidity_adj`, the rate used for discounting |
 
 Rates between tenors are interpolated linearly. Run-off quarters after the ledger window use the last curve. CTL-05
-checks that the resulting discount factors are in $(0, 1]$ and decrease with tenor.
+checks that the resulting discount factors are in $$(0, 1]$$ and decrease with tenor.
 
 ## A.5 Outputs
 

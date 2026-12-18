@@ -98,16 +98,16 @@ General-ledger expense is mapped to IFRS 17 buckets with one linear map,
 
 $$\mathbf{e} = \mathbf{B}\,(\mathbf{I} - \mathbf{W})^{-1}\,\mathbf{M}\,\mathbf{g},$$
 
-where $\mathbf{g}$ is expense by natural account, $\mathbf{M}$ books accounts on cost centres, $\mathbf{W}$ is the
-strictly lower-triangular step-down of support pools onto operational pools, and $\mathbf{B}$ classifies each
-operational pool into the B65 acquisition, B65 maintenance, B66 overhead and investment buckets. Because $\mathbf{W}$ is
-nilpotent, the inverse exists and is a finite Neumann series; because every column of $\mathbf{M}$, $\mathbf{W}$ and
-$\mathbf{B}$ sums to one on the relevant pools, the map conserves cost exactly. Chapter
+where $$\mathbf{g}$$ is expense by natural account, $$\mathbf{M}$$ books accounts on cost centres, $$\mathbf{W}$$ is the
+strictly lower-triangular step-down of support pools onto operational pools, and $$\mathbf{B}$$ classifies each
+operational pool into the B65 acquisition, B65 maintenance, B66 overhead and investment buckets. Because $$\mathbf{W}$$ is
+nilpotent, the inverse exists and is a finite Neumann series; because every column of $$\mathbf{M}$$, $$\mathbf{W}$$ and
+$$\mathbf{B}$$ sums to one on the relevant pools, the map conserves cost exactly. Chapter
 [3](03-expense-attribution-prism17.md) gives the proofs. The same method is applied to a life insurer in Prism-17.
 
 ### 3.2 The exact walk
 
-With $P_t$ earned premium, $R_t$ insurance revenue and $ISE_t$ insurance service expenses (notation in chapter
+With $$P_t$$ earned premium, $$R_t$$ insurance revenue and $$ISE_t$$ insurance service expenses (notation in chapter
 [2](02-combined-ratio-bridge-math.md)), the two ratios are
 
 $$CR^{\text{LGAAP}}_t = \frac{L_t + M_t + D_t}{P_t}, \qquad CR^{\text{IFRS 17}}_t = \frac{ISE_t}{R_t}.$$
@@ -116,16 +116,16 @@ $$CR^{\text{LGAAP}}_t = \frac{L_t + M_t + D_t}{P_t}, \qquad CR^{\text{IFRS 17}}_
 
 $$CR^{\text{IFRS 17}}_t - CR^{\text{LGAAP}}_t = \Delta_{\text{Exp}} + \Delta_{\text{DAC}} + \Delta_{\text{Disc}} + \Delta_{\text{RA/LC}} + \varepsilon_{\text{denom}},$$
 
-where each driver is a currency difference over the same denominator $P_t$, and
-$\varepsilon_{\text{denom}} = ISE_t/R_t - ISE_t/P_t$ collects the whole revenue effect. The proof adds and subtracts
-$ISE_t/P_t$ and regroups the numerator term by term. The identity has no residual, and the order of the drivers does not
+where each driver is a currency difference over the same denominator $$P_t$$, and
+$$\varepsilon_{\text{denom}} = ISE_t/R_t - ISE_t/P_t$$ collects the whole revenue effect. The proof adds and subtracts
+$$ISE_t/P_t$$ and regroups the numerator term by term. The identity has no residual, and the order of the drivers does not
 matter. The expense driver equals minus the B66 overhead ratio, so it is never positive.
 
 ### 3.3 Conservation of profit
 
-**Proposition 2 (multi-period invariance).** Let $U^{\text{LGAAP}}_t$ be the statutory underwriting result and
-$U^{\text{IFRS}}_t$ the insurance service result plus insurance finance income less B66 overhead. If every balance is nil
-at the start and at the run-off horizon $T$, then
+**Proposition 2 (multi-period invariance).** Let $$U^{\text{LGAAP}}_t$$ be the statutory underwriting result and
+$$U^{\text{IFRS}}_t$$ the insurance service result plus insurance finance income less B66 overhead. If every balance is nil
+at the start and at the run-off horizon $$T$$, then
 
 $$\sum_{t=1}^{T} U^{\text{LGAAP}}_t = \sum_{t=1}^{T} U^{\text{IFRS}}_t.$$
 

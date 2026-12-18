@@ -1,4 +1,7 @@
-"""Prism-17 adapter: two-stage matrix step-down of GL expenses into IFRS 17 buckets.
+"""Expense adapter: two-stage matrix step-down of GL expenses into IFRS 17 buckets.
+
+Same B65/B66 method as Prism-17 (the life-insurance case study of the Prism series), implemented
+independently here; no code is shared.
 
     e_IFRS17 = B (I - W)^{-1} M g          (README §2.3)
 

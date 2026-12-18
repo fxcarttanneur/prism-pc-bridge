@@ -7,7 +7,7 @@
 
 * [1. Executive summary](01-executive-summary.md)
 * [2. Combined Ratio bridge mathematics](02-combined-ratio-bridge-math.md)
-* [3. Expense attribution (Prism-17 step-down)](03-expense-attribution-prism17.md)
+* [3. Expense attribution (matrix step-down)](03-expense-attribution-prism17.md)
 * [4. P&C valuation: PAA LRC, discounted LIC, IFIE and Loss Component](04-pc-valuation-paa-lic.md)
 * [5. Close acceleration DAG](05-close-acceleration-dag.md)
 * [7. Q1–Q4 case study](07-q1-q4-case-study.md)

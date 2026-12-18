@@ -17,11 +17,16 @@ the expense boundary (IFRS 17 B65-B66), the timing of acquisition costs, claims 
 Adjustment and Loss Component. That work typically takes three to five days after the figures are otherwise final.
 This pipeline does it as part of the close.
 
-> **Scope:** [Prism-CSM](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) models long-duration Life
-> portfolios under the IFRS 17 General Measurement Model. Prism-PC-Bridge is built for **P&C portfolios** under the
-> **Premium Allocation Approach (PAA, IFRS 17.53-59)** with a discounted **Liability for Incurred Claims (LIC)**. Its
-> general-ledger expense attribution follows [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
-> (IFRS 17 B65-B66).
+> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and
+> neither one needs the other to run.
+>
+> | Project | Business | IFRS 17 model | Question it answers |
+> |---|---|---|---|
+> | [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | Life | expenses flow through the Contractual Service Margin | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+> | **Prism-PC-Bridge** (this repository) | Property & Casualty | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+>
+> What the two share is the expense method: the same B65/B66 split by a step-down of support costs. Prism-PC-Bridge
+> implements it again for P&C in `src/prism_pc/expense_adapter.py`; no code is shared between the repositories.
 
 > **Status:** a working prototype on synthetic data. It has the dual-ledger close, the Combined Ratio walk, eight
 > control gates, an Audit Pack, AI-drafted commentary that a person reviews, documentation generated from the code and

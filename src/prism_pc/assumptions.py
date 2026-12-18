@@ -245,7 +245,7 @@ def revenue_weights(lob: LineOfBusiness, cohort: int) -> dict[int, float]:
 
 
 def lgaap_earning_weights(cohort: int) -> dict[int, float]:
-    """Local GAAP pro-rata temporis earning (Swiss CO art. 959 / FINMA-RS 2008/44 UPR)."""
+    """Local GAAP pro-rata temporis earning (Swiss statutory accounts, unearned premium reserve)."""
     return {q: 1.0 / COVERAGE_QUARTERS for q in range(cohort, cohort + COVERAGE_QUARTERS)}
 
 

@@ -1,4 +1,4 @@
-"""prism-pc-bridge: deterministic Local GAAP (Swiss CO / FINMA) to IFRS 17 PAA bridge for P&C portfolios."""
+"""prism-pc-bridge: deterministic Local GAAP (Swiss statutory accounts) to IFRS 17 PAA bridge for P&C portfolios."""
 
 from __future__ import annotations
 

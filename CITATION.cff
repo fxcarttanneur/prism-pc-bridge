@@ -14,6 +14,15 @@ authors:
     given-names: Francois-Xavier
     affiliation: Independent Consultant
 version: 0.1.0
+date-released: 2026-12-18
+doi: 10.5281/zenodo.25380818
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25380818
+    description: Concept DOI for all versions
+  - type: doi
+    value: 10.5281/zenodo.25380819
+    description: DOI of v0.1.0
 license: MIT
 repository-code: "https://github.com/fxcarttanneur/prism-pc-bridge"
 url: "https://fxcarttanneur.github.io/prism-pc-bridge/"

@@ -126,3 +126,18 @@ Every close execution enforces eight hard programmatic assertions before releasi
 | CTL-06 | Loss Component | Onerous test triggers when fulfillment cash flows exceed LRC | Records explicit Loss Component |
 | CTL-07 | Waterfall Bridge | $CR_{\text{LGAAP}} + \sum \Delta \text{Bridge Steps} \equiv CR_{\text{IFRS 17}}$ (tol = 1e-6) | Raises BridgeTieOutError |
 | CTL-08 | Multi-Period Invariance | Cumulative undiscounted profit over full run-off is basis-invariant | Fails CI test suite |
+
+---
+
+## 6. AI Governance Agent (local, no API credits)
+
+The agent drafts CFO Combined Ratio Walk commentary from the audited close. The model never types a figure: it cites fact keys that code fills in, and a deterministic gate rejects anything else. By default it runs on your own machine through the [Claude Code](https://code.claude.com) CLI with your Claude sign-in, so no API key or API credits are needed.
+
+```bash
+pip install -e ".[dev]"
+python -m prism_pc.data_generator
+python -m prism_pc.governance_agent            # Claude Code if installed and signed in, else the template draft
+python -m prism_pc.governance_agent --verify   # re-check the draft against a fresh close
+```
+
+Then commit `governance/` on a branch and open a pull request. On Windows, run the same commands in PowerShell from the repository folder. `--engine claude-code` insists on Claude Code, `--engine offline` writes the template draft without a model, and `--engine api` uses the paid Claude API (`pip install -e ".[ai]"` and `ANTHROPIC_API_KEY`). The GitHub workflow `ai_governance_agent.yml` only calls the paid API when you opt in.

@@ -87,7 +87,8 @@ prism-pc-bridge/
 │   ├── pc_valuation.py                  # PAA LRC, Chain-Ladder/Mack LIC discounting, IFIE, RA & Loss Component
 │   ├── bridge_reconciler.py             # Computes exact waterfall walk: CR_LGAAP -> CR_IFRS17
 │   ├── controls.py                      # Automated penny-exact tie-outs & spectral stability assertions
-│   └── audit_pack.py                    # Generates reproducible Markdown/JSON close Audit Pack
+│   ├── audit_pack.py                    # Generates reproducible Markdown/JSON close Audit Pack
+│   └── docs_figures.py                  # Renders every figure in docs/ from a close run (--check in CI)
 ├── notebooks/
 │   └── 01_pc_combined_ratio_walk.ipynb  # Zero-install JupyterLite interactive walkthrough
 ├── tests/

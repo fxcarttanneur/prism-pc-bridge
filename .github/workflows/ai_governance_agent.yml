@@ -1,4 +1,4 @@
-# PR-gated AI governance agent (CLAUDE.md §4: deterministic core, probabilistic edge).
+# PR-gated AI governance agent (deterministic core, probabilistic edge).
 #
 # After the close pipeline passes on main (or on demand), this job re-runs the deterministic close,
 # asks Claude to draft CFO Combined Ratio Walk commentary and propose cost-centre reclassifications,

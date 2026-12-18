@@ -23,7 +23,7 @@ def _cells(kind: str) -> list[str]:
 
 
 def test_markdown_has_no_hardcoded_figures() -> None:
-    """CLAUDE.md §1: financial figures in prose must come from code, never be typed into markdown cells."""
+    """Single source of truth: financial figures in prose must come from code, never be typed into markdown cells."""
     pattern = re.compile(r"\d[\d,']*(\.\d+)?\s?(%|bp\b)|CHF\s?\d")
     offenders = [m.group(0) for text in _cells("markdown") for m in pattern.finditer(text)]
     assert not offenders, f"hardcoded figures in notebook markdown: {offenders}"

@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import numpy as np
 
 SEED: int = 42
-"""Single RNG seed (CLAUDE.md §2: reproducibility)."""
+"""Single RNG seed, so every synthetic dataset is reproducible."""
 
 YEAR: int = 2026
 """Reporting year (the Q1–Q4 close)."""

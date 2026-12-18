@@ -2,6 +2,7 @@
 
 [![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge)
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-pc-bridge/lab/index.html?path=01_pc_combined_ratio_walk.ipynb)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25380818.svg)](https://doi.org/10.5281/zenodo.25380818)
 [![CI Close Pipeline](https://github.com/fxcarttanneur/prism-pc-bridge/actions/workflows/monthly_close.yml/badge.svg)](https://github.com/fxcarttanneur/prism-pc-bridge/actions/workflows/monthly_close.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
@@ -191,12 +192,14 @@ browser or on your computer. The same pages are in [`docs/`](docs/). Nobody type
 4. ✅ AI governance agent behind a pull-request review gate
 5. ✅ Methodology and control documentation generated from the code, Q1-Q4 case study
 6. ✅ Notebook that runs in the browser (JupyterLite), published on GitHub Pages
-7. ⬜ Documentation site on GitBook and archived releases with a DOI on Zenodo
+7. ✅ Documentation site on GitBook and archived releases with a DOI on Zenodo
 
 ## How to cite
 
-Citation details are in [`CITATION.cff`](CITATION.cff). GitHub's "Cite this repository" button gives them in APA and
-BibTeX. Each GitHub release will be archived on Zenodo with a DOI.
+Each GitHub release is archived on Zenodo. Cite all versions with
+[10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818), or v0.1.0 alone with
+[10.5281/zenodo.25380819](https://doi.org/10.5281/zenodo.25380819). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
+button gives them in APA and BibTeX.
 
 ## Author
 

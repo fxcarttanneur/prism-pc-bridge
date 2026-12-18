@@ -1,15 +1,14 @@
 # 5. Close acceleration: the dual-ledger close as a DAG
 
-The README sets the objective of turning a sequential, spreadsheet-based dual-ledger close, followed by a manual
-Combined Ratio walk, into an automated workflow of about three days. This chapter describes how the pipeline is
-structured to support that objective: which steps depend on which, where each control gate sits, and what is left for
-people to do. The repository does not measure close duration; the calendar in section 5.4 is a target operating model,
-not a benchmark.
+The README sets a goal: replace a sequential, spreadsheet-based dual-ledger close and the manual Combined Ratio walk
+that follows it with an automated workflow of about three days. This chapter shows how the pipeline is built for that.
+It covers which steps depend on which, where each control gate sits and what people still do. The repository does not
+measure how long a close takes. The calendar in section 5.4 is a target, not a benchmark.
 
 ## 5.1 Where the time goes in a manual close
 
-In a manual dual-ledger close the critical path is sequential because each team waits for the previous team's final
-numbers:
+In a manual dual-ledger close, each team waits for the previous team's final numbers, so the steps run one after the
+other:
 
 1. the GL is closed and the trial balance is signed off;
 2. the cost allocation is run, often in a separate tool, and the IFRS 17 attributable/non-attributable split is agreed;
@@ -19,13 +18,13 @@ numbers:
 6. finance reconstructs the Combined Ratio walk, investigates the residual that does not explain, and iterates with the
    teams upstream.
 
-Step 6 is where most of the avoidable time goes: the walk is reverse-engineered from two independently produced results,
-so any unexplained residual sends the close back upstream.
+Most of the time that could be saved is lost in step 6. The walk is worked out backwards from two results produced
+separately, and any gap that nobody can explain sends the close back to the teams upstream.
 
 ## 5.2 The pipeline DAG
 
-`prism_pc.bridge_reconciler.run_close` executes the close as a directed acyclic graph in which each node consumes only the
-outputs of its predecessors and each edge is guarded by a control gate:
+`prism_pc.bridge_reconciler.run_close` runs the close as a directed acyclic graph. Each step uses only the outputs of
+the steps before it, and a control gate guards each hand-over:
 
 ```text
                 ┌──────────────────────┐
@@ -58,15 +57,15 @@ outputs of its predecessors and each edge is guarded by a control gate:
                   └────────────────────────────┘
 ```
 
-Three design choices remove the sequential critical path:
+Three design choices remove the waiting:
 
-* **One projection, two ledgers.** Local GAAP and IFRS 17 are computed from the same cash flows in the same function, so
-  there is no hand-off between a "statutory" and an "IFRS" team. The two ledgers can only differ where the standards
-  differ.
-* **Walk by construction.** The bridge is an algebraic identity of the projection (chapter 2), so there is no residual
-  to investigate. CTL-07 turns any break into an immediate, located exception instead of a late reconciliation item.
-* **Fail fast.** Hard gates raise on the first broken identity, naming the control, the scope and the size of the break
-  (Appendix B). Nothing downstream runs on numbers that failed a gate.
+* **One projection for both ledgers.** The same function computes Local GAAP and IFRS 17 from the same cash flows, so
+  there is no hand-over between a statutory team and an IFRS team. The ledgers can differ only where the standards do.
+* **The walk is built in.** The bridge is an algebraic identity of the projection (chapter 2), so there is no unexplained
+  gap to chase. If something breaks, CTL-07 stops the run at once and says where, instead of leaving a reconciliation
+  item for the end.
+* **Stop at the first break.** A hard gate stops the run at the first broken identity and names the control, the scope
+  and the size of the break (Appendix B). Nothing later in the chain runs on numbers that failed a gate.
 
 ## 5.3 What runs where
 
@@ -83,8 +82,8 @@ workflow to pass, so no change to valuation or bridge logic can merge without pa
 
 ## 5.4 Target close calendar
 
-The pipeline itself runs in seconds on the synthetic book; the remaining days in a real close are judgement and review.
-An illustrative target operating model:
+The pipeline runs in seconds on the synthetic book. In a real close, the remaining days go to judgement and review. A
+possible target calendar:
 
 | Day | Activity | Owner | Pipeline support |
 | :-- | :-- | :-- | :-- |
@@ -96,8 +95,8 @@ An illustrative target operating model:
 
 ## 5.5 What stays with people
 
-The pipeline makes the arithmetic deterministic and self-checking; it does not make the judgements. Reserving
-assumptions (the a priori loss ratios, the triangle), the confidence level of the Risk Adjustment, the classification
-shares of the operational pools, the allocation drivers and the PAA eligibility of any new product remain owned and
-signed off by the actuarial and finance functions. Changes to any of them are changes to an input or to
-`assumptions.py`, reviewed through a pull request with the full set of gates re-run.
+The pipeline makes the arithmetic repeatable and checks it. It does not make the judgements. The actuarial and finance
+functions still own and sign off the reserving assumptions (the a priori loss ratios, the triangle), the Risk Adjustment
+confidence level, the classification shares of the operational pools, the allocation drivers and the PAA eligibility of
+any new product. Changing any of them means changing an input or `assumptions.py`, through a reviewed pull request that
+re-runs every gate.

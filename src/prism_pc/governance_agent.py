@@ -65,6 +65,7 @@ DRAFT_FILE = f"cfo_commentary_{FY}.draft.json"
 RENDERED_FILE = f"cfo_commentary_{FY}.md"
 PROPOSALS_FILE = f"reclassification_proposals_{FY}.json"
 
+MAX_HEADLINE_WORDS = 20
 PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)\s*\}\}")
 _ALLOWED_NUMERIC = re.compile(
     r"IFRS\s?17(\.[A-Z]?\d+(\([a-z0-9]+\))*)?"  # IFRS 17, IFRS 17.59(a), IFRS 17.B65(e)
@@ -154,6 +155,19 @@ section to one or two short paragraphs.
 - Propose a cost-centre reclassification only when the cost-centre data shows a concrete \
 attribution question worth a controller's review; an empty list is a good answer. Proposals are never \
 applied automatically: the pipeline computes their effect and a human decides.
+
+Style: write the way an experienced finance director briefs a board, in plain, direct sentences.
+- The headline is one short sentence (at most 20 words) that states the main result.
+- Section titles are short and factual, such as "Commercial Liability".
+- Lead each paragraph with what happened and why, then the supporting detail. Prefer short sentences \
+with active verbs and concrete subjects ("Discounting lowered the ratio by ...").
+- Say a thing once. Leave out filler and stock phrases, framing such as "it is worth noting", \
+rhetorical contrasts, lists of three for rhythm, and closing summaries that repeat the paragraph.
+- Use ordinary words where they are accurate ("spread over the year" rather than "smoothed \
+temporal recognition profile"). Keep the IFRS 17 and Local GAAP terms that a CFO expects.
+- State uncertainty plainly and only where it exists ("the controller should confirm the allocation \
+basis"), without hedging every sentence.
+- Use full sentences, not bullet points, and no em dashes, bold or headings inside a section body.
 """
 
 
@@ -244,6 +258,9 @@ def _check_text(text: str, where: str, facts: dict[str, Fact]) -> list[str]:
 def validate_draft(draft: dict[str, Any], facts: dict[str, Fact], result: CloseResult) -> None:
     """Deterministic gate on the model's draft; raises on the first class of breach found."""
     errors = _check_text(draft.get("headline", ""), "headline", facts)
+    headline_words = len(PLACEHOLDER.sub("X", draft.get("headline", "")).split())
+    if headline_words > MAX_HEADLINE_WORDS:
+        errors.append(f"headline: {headline_words} words, keep it to one sentence of at most {MAX_HEADLINE_WORDS}")
     scopes = [s.get("scope") for s in draft.get("sections", [])]
     if not scopes or scopes[0] != "TOTAL":
         errors.append("sections: the first section must have scope TOTAL")

@@ -171,3 +171,75 @@ def test_model_gets_one_retry_with_gate_errors(close: CloseResult, facts: dict[s
     calls.clear()
     with pytest.raises(CommentaryGroundingError):
         G.call_claude("x", G.DEFAULT_MODEL, validate=lambda d: G.validate_draft(d, facts, close))
+
+
+def _fake_claude_code(monkeypatch: pytest.MonkeyPatch, replies: list[dict], calls: list[dict]) -> None:
+    import subprocess
+
+    monkeypatch.setattr(G, "claude_code_path", lambda: "/usr/local/bin/claude")
+
+    def run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess:
+        system_file = Path(cmd[cmd.index("--system-prompt-file") + 1])
+        calls.append({"cmd": cmd, "input": kwargs["input"], "system": system_file.read_text(encoding="utf-8")})
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(replies[len(calls) - 1]), stderr="")
+
+    monkeypatch.setattr(G.subprocess, "run", run)
+
+
+def test_claude_code_engine_needs_no_api_key(close: CloseResult, facts: dict[str, G.Fact],
+                                             monkeypatch: pytest.MonkeyPatch) -> None:
+    """The local engine shells out to `claude -p` with tools off and the draft schema enforced."""
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    bad = G.offline_draft()
+    bad["sections"][0]["body"] = "The ratio is 91.2%."
+    replies = [{"type": "result", "is_error": False, "structured_output": bad},
+               {"type": "result", "is_error": False, "result": "```json\n" + json.dumps(G.offline_draft()) + "\n```"}]
+    calls: list[dict] = []
+    _fake_claude_code(monkeypatch, replies, calls)
+
+    draft = G.draft_with_gate(G.request_claude_code, G.build_prompt(close, facts),
+                              lambda d: G.validate_draft(d, facts, close))
+    assert draft == G.offline_draft()
+    cmd = calls[0]["cmd"]
+    assert cmd[:4] == ["/usr/local/bin/claude", "-p", "--output-format", "json"]
+    assert cmd[cmd.index("--tools") + 1] == ""
+    assert json.loads(cmd[cmd.index("--json-schema") + 1]) == G.DRAFT_SCHEMA
+    assert "--model" not in cmd
+    assert calls[0]["system"] == G.SYSTEM_PROMPT
+    assert "failed the deterministic gate" in calls[1]["input"]
+
+
+def test_claude_code_errors_are_explicit(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[dict] = []
+    _fake_claude_code(monkeypatch, [{"type": "result", "is_error": True, "result": "Not logged in"}], calls)
+    with pytest.raises(G.DraftEngineError, match="Not logged in.*/login"):
+        G.request_claude_code("x")
+    monkeypatch.setattr(G, "claude_code_path", lambda: None)
+    with pytest.raises(G.DraftEngineError, match="not found"):
+        G.request_claude_code("x")
+
+
+def test_auto_engine_never_picks_the_paid_api(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "set-but-unused")
+    monkeypatch.setattr(G, "claude_code_path", lambda: None)
+    assert G.resolve_engine("auto") == "offline"
+    monkeypatch.setattr(G, "claude_code_path", lambda: "claude")
+    assert G.resolve_engine("auto") == "claude-code"
+    assert G.resolve_engine("api") == "api"
+
+
+def test_cli_offline_engine_end_to_end(data_dir: Path, tmp_path: Path) -> None:
+    G.main(["--data", str(data_dir), "--out", str(tmp_path), "--engine", "offline"])
+    G.main(["--data", str(data_dir), "--out", str(tmp_path), "--verify"])
+    assert "offline template" in (tmp_path / G.RENDERED_FILE).read_text(encoding="utf-8")
+
+
+def test_claude_code_found_in_native_install_folder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Windows' native installer puts claude.exe in ~/.local/bin without always adding it to PATH."""
+    monkeypatch.setattr(G.shutil, "which", lambda name: None)
+    monkeypatch.setattr(G.Path, "home", classmethod(lambda cls: tmp_path))
+    assert G.claude_code_path() is None
+    exe = tmp_path / ".local" / "bin" / "claude.exe"
+    exe.parent.mkdir(parents=True)
+    exe.write_text("", encoding="utf-8")
+    assert G.claude_code_path() == str(exe)

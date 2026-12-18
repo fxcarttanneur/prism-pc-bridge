@@ -144,12 +144,24 @@ reclassifications. The model never types a figure: it cites fact keys that code 
 anything else, and every proposed reclassification is re-run through the control gates before a human sees it. The
 draft lands in `governance/` through a pull request, never directly on `main`.
 
+It runs on your own machine by default, through the [Claude Code](https://code.claude.com) command-line tool and your
+Claude sign-in, so it needs no API key or API credits:
+
+```bash
+python -m prism_pc.governance_agent            # Claude Code if installed and signed in, else the template draft
+python -m prism_pc.governance_agent --verify   # re-check the draft against a fresh close
+```
+
+Sign the command-line tool in once (run `claude`, then `/login`), then commit `governance/` on a branch and open a pull
+request. `--engine offline` writes the template draft without a model; `--engine api` uses the paid Claude API
+(`pip install -e ".[ai]"` and `ANTHROPIC_API_KEY`).
+
 ## Workflows (`.github/workflows/`)
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `monthly_close.yml` | every push and pull request | generates the data, runs the dual-ledger close on Python 3.11 and 3.12, runs the tests and uploads the Audit Pack |
-| `ai_governance_agent.yml` | after a green close on `main`, or by hand | drafts the commentary, gates it and opens a pull request for review |
+| `ai_governance_agent.yml` | by hand, or after a green close on `main` when the paid API is opted in (`PRISM_GOVERNANCE_ENGINE=api`) | drafts the commentary (template or API), gates it and opens a pull request for review |
 | `jupyterlite.yml` | push to `main`, pull requests | builds the browser notebook site and publishes it to GitHub Pages |
 
 ## Documentation

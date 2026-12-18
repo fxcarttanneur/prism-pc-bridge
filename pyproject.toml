@@ -13,6 +13,7 @@ dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4", "matplotlib>=3.7", "ipython>=8.0"]
+ai = ["anthropic>=0.75"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

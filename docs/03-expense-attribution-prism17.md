@@ -1,4 +1,9 @@
-# 3. Expense attribution: the Prism-17 matrix step-down
+# 3. Expense attribution: the matrix step-down
+
+This is the expense method of the Prism series. [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)
+applies it to a life insurer; this chapter applies it to the P&C insurer. The code here is its own implementation, so
+nothing from Prism-17 has to be installed.
+
 
 IFRS 17 puts into the fulfilment cash flows only the costs directly attributable to fulfilling a portfolio's contracts.
 That includes a share of fixed and variable overheads that are themselves directly attributable (IFRS 17.B65(l)). Costs

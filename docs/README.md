@@ -54,7 +54,7 @@ python -m prism_pc.docs_figures --check  # what CI runs (through pytest)
 * **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge)
 * **Source code:** [github.com/fxcarttanneur/prism-pc-bridge](https://github.com/fxcarttanneur/prism-pc-bridge)
 * **Run the notebook in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-pc-bridge/lab/index.html?path=01_pc_combined_ratio_walk.ipynb)
-* **Companion project:** [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17), IFRS 17 expense attribution for life insurers
+* **Prism series:** [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) is the companion case study for life insurers. It uses the same B65/B66 expense method; the two projects share no code and each runs on its own
 * **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-pc-bridge/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))

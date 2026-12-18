@@ -71,7 +71,7 @@ def test_regulatory_references_are_allowed(close: CloseResult, facts: dict[str, 
     draft = G.offline_draft()
     draft["sections"][0]["body"] = ("Under IFRS 17.59(a) acquisition cash flows on Property are expensed, and "
                                     "IFRS 17.B65(e) versus B66(d) sets the boundary; CTL-07 ties the walk in "
-                                    f"2026Q3 and {FY} ({{{{TOTAL.{FY}.delta_cr}}}}), FINMA-RS 2008/44, account 6100.")
+                                    f"2026Q3 and {FY} ({{{{TOTAL.{FY}.delta_cr}}}}), FINMA Circular 2023/1, account 6100.")
     G.validate_draft(draft, facts, close)
 
 

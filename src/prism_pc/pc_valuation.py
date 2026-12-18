@@ -15,7 +15,7 @@ Measurement summary (one group per line of business and 2026 annual cohort, IFRS
 * **Risk Adjustment** – Mack coefficient of variation × z(75 %) × discounted LIC (IFRS 17.37, B86–B92);
   its change is presented entirely in the insurance service result (IFRS 17.81).
 * **Loss Component** – PAA onerous test (IFRS 17.57–58): LC = max(0, FCF of remaining coverage − LRC).
-* **Local GAAP** (Swiss CO / FINMA-RS 2008/44) – undiscounted nominal claims reserves, commissions
+* **Local GAAP** (Swiss statutory accounts) – undiscounted nominal claims reserves, commissions
   deferred as DAC and amortised pro rata, all other expenses incurred.
 * **Run-off expenses** – after the last ledger quarter the book writes no new business but keeps
   incurring policy administration (on remaining coverage), claims handling (on claim payments),

@@ -95,7 +95,6 @@ prism-pc-bridge/
 │   ├── test_controls.py                 # Unit tests for CTL-01 through CTL-08
 │   ├── test_bridge_conservation.py      # Verifies exact multi-period profit conservation
 │   └── test_governance_agent.py         # AI governance gate: no typed figures, proposals re-run through CTL-01..03
-├── CLAUDE.md                            # Architecture & deterministic guardrails for Claude Code
 ├── pyproject.toml
 └── README.md
 ```

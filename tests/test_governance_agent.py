@@ -1,4 +1,4 @@
-"""AI governance gate (CLAUDE.md §4): the model may draft prose and propose reclassifications, but every
+"""AI governance gate (deterministic core, probabilistic edge): the model may draft prose and propose reclassifications, but every
 figure comes from the audited close, every proposal is re-run through CTL-01..03, and nothing touches the
 ledger. No test here calls the network."""
 

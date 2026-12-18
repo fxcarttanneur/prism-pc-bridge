@@ -87,12 +87,14 @@ prism-pc-bridge/
 │   ├── pc_valuation.py                  # PAA LRC, Chain-Ladder/Mack LIC discounting, IFIE, RA & Loss Component
 │   ├── bridge_reconciler.py             # Computes exact waterfall walk: CR_LGAAP -> CR_IFRS17
 │   ├── controls.py                      # Automated penny-exact tie-outs & spectral stability assertions
-│   └── audit_pack.py                    # Generates reproducible Markdown/JSON close Audit Pack
+│   ├── audit_pack.py                    # Generates reproducible Markdown/JSON close Audit Pack
+│   └── governance_agent.py              # Fact-pack-grounded CFO commentary draft + gated reclassification what-ifs
 ├── notebooks/
 │   └── 01_pc_combined_ratio_walk.ipynb  # Zero-install JupyterLite interactive walkthrough
 ├── tests/
 │   ├── test_controls.py                 # Unit tests for CTL-01 through CTL-08
-│   └── test_bridge_conservation.py      # Verifies exact multi-period profit conservation
+│   ├── test_bridge_conservation.py      # Verifies exact multi-period profit conservation
+│   └── test_governance_agent.py         # AI governance gate: no typed figures, proposals re-run through CTL-01..03
 ├── CLAUDE.md                            # Architecture & deterministic guardrails for Claude Code
 ├── pyproject.toml
 └── README.md

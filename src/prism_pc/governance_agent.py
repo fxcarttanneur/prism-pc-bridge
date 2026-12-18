@@ -63,7 +63,7 @@ _ALLOWED_NUMERIC = re.compile(
     r"|\bB6[56](\([a-z]\))?"                    # B65, B66(d)
     r"|\bCTL-0[1-8]\b"
     r"|\b\d{4}Q[1-4]\b|\bQ[1-4]\b|\bFY\d{4}\b"  # period labels
-    r"|FINMA[- ]RS\s?2008/44|FINMA Circular\s?2023/1"
+    r"|FINMA Circular\s?2023/1"
     r"|\b6[0-5]00\b"                            # GL expense account numbers
 )
 
@@ -125,7 +125,7 @@ DRAFT_SCHEMA: dict[str, Any] = {
 
 SYSTEM_PROMPT = """\
 You are drafting quarter-end variance commentary for the CFO of a Swiss P&C insurer that reports under \
-Swiss statutory accounting (Swiss CO / FINMA-RS 2008/44, undiscounted) and IFRS 17 (Premium Allocation \
+Swiss statutory accounts (Local GAAP, undiscounted) and IFRS 17 (Premium Allocation \
 Approach, discounted Liability for Incurred Claims, Risk Adjustment, Loss Component). The close has \
 already passed all eight automated control gates; your text is a draft that a human reviews in a pull \
 request before anything is published.

@@ -20,13 +20,6 @@
 * FINMA, *Technical provisions*, supervisory guidance for insurers:
   <https://www.finma.ch/en/supervision/insurers/cross-sectoral-tools/technical-provisions/>.
 
-**Note on the repository's shorthand.** The README and CLAUDE.md label the Local GAAP basis "Swiss CO /
-FINMA-RS 2008/44". FINMA Circular 2008/44 is the (now archived) circular on the Swiss Solvency Test, a market-consistent
-solvency framework, not the statutory accounting basis. The model's Local GAAP treatment (nominal claims reserves,
-pro rata unearned premium, deferral of commissions) corresponds to Swiss statutory accounts under the CO and the
-insurance supervision law listed above. The label is kept in the code for continuity; reviewers should read it as
-"Swiss statutory accounts".
-
 ## C.3 Actuarial methods
 
 * Bornhuetter, R. L. and Ferguson, R. E. (1972), "The Actuary and IBNR", *Proceedings of the Casualty Actuarial

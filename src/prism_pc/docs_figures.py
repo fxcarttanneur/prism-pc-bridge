@@ -1,4 +1,4 @@
-"""Generated figures for the GitBook documentation in ``docs/`` (single source of truth, CLAUDE.md §1).
+"""Generated figures for the GitBook documentation in ``docs/`` (single source of truth).
 
 The Markdown chapters in ``docs/`` contain no typed-in financial figures. Every number they show sits
 between a pair of markers::

@@ -1,4 +1,4 @@
-"""Multi-period profit conservation (README §2.4, CLAUDE.md §2).
+"""Multi-period profit conservation (README §2.4).
 
 Over the full run-off, cumulative undiscounted underwriting profit is identical under Local GAAP
 and IFRS 17:  Σ (P − L − E_LGAAP) ≡ Σ (ISR + IFIE − E_B66).

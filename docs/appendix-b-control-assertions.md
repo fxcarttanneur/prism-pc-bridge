@@ -8,7 +8,7 @@ implement it, and (iii) re-perform it independently from the published outputs.
 
 **Design principle.** Every gate is a *hard* assertion of an accounting identity, evaluated on every close run before any
 figure is released. A gate either returns a `ControlResult` (pass) or raises a custom exception that names the control,
-the scope and the size of the break. Nothing is logged and skipped (CLAUDE.md §3, "no silent failures"). Two gates also
+the scope and the size of the break. Nothing is logged and skipped ("no silent failures"). Two gates also
 carry *flags*, which are not failures but items that need human review: CTL-04 flags a cohort for GMM review, and CTL-06
 records each Loss Component explicitly.
 
@@ -124,8 +124,8 @@ independent control total from the GL system) is outside the repository and shou
 4. Column-sum conservation: $\max_j \left|\sum_i W_{ij} + \sum_k B_{kj} - 1\right| \le \text{TOL\_RATIO}$; every pool sends out
    exactly all of its fully loaded cost.
 
-**Rationale.** Assertion 3 guarantees that $(\mathbf{I}-\mathbf{W})$ is invertible and the Neumann series converges
-(CLAUDE.md §2). With assertion 2 it is implied ($\rho = 0$ for a strictly triangular matrix), but it is checked
+**Rationale.** Assertion 3 guarantees that $(\mathbf{I}-\mathbf{W})$ is invertible and the Neumann series converges.
+With assertion 2 it is implied ($\rho = 0$ for a strictly triangular matrix), but it is checked
 independently so that the gate stays meaningful if a reciprocal method is ever introduced. Assertion 4 is the
 precondition of the conservation proof in chapter 3, §3.2.
 

@@ -79,8 +79,7 @@ Three design choices remove the sequential critical path:
 
 `.github/workflows/monthly_close.yml` runs the first three commands on every push and pull request, on Python 3.11 and
 3.12, and uploads `outputs/` (including the audit pack) as a build artefact. Branch protection on `main` requires the
-workflow to pass, so no change to valuation or bridge logic can merge without passing CTL-08 and the conservation tests
-(CLAUDE.md §2).
+workflow to pass, so no change to valuation or bridge logic can merge without passing CTL-08 and the conservation tests.
 
 ## 5.4 Target close calendar
 

@@ -1,5 +1,5 @@
 """PR-gated AI governance agent: drafts CFO Combined Ratio Walk commentary and proposes cost-centre
-reclassifications, under the "deterministic core, probabilistic edge" rule (CLAUDE.md §4).
+reclassifications, under the "deterministic core, probabilistic edge" rule.
 
 The language model never produces a financial figure. The pipeline is:
 

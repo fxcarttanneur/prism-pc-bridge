@@ -1,4 +1,4 @@
-"""Guards the GitBook documentation in ``docs/`` (CLAUDE.md §1: single source of truth).
+"""Guards the GitBook documentation in ``docs/`` (single source of truth).
 
 * every generated figure block is current with the code;
 * no financial figure is typed into the prose outside a generated block;

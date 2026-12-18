@@ -378,8 +378,16 @@ def request_api(prompt: str, model: str) -> dict[str, Any]:
 
 
 def claude_code_path() -> str | None:
-    """Full path of the local Claude Code CLI, if installed (``claude``, ``claude.exe`` or ``claude.cmd``)."""
-    return shutil.which("claude")
+    """Full path of the local Claude Code CLI, if installed: on PATH, or in the native installer's default
+    folder (``~/.local/bin``), which Windows does not always add to PATH."""
+    found = shutil.which("claude")
+    if found:
+        return found
+    for name in ("claude.exe", "claude"):
+        candidate = Path.home() / ".local" / "bin" / name
+        if candidate.is_file():
+            return str(candidate)
+    return None
 
 
 def request_claude_code(prompt: str, model: str | None = None, timeout_s: int = 900) -> dict[str, Any]:
@@ -393,7 +401,8 @@ def request_claude_code(prompt: str, model: str | None = None, timeout_s: int = 
     exe = claude_code_path()
     if exe is None:
         raise DraftEngineError("Claude Code CLI not found on PATH: install it and sign in, or use --engine offline")
-    with tempfile.TemporaryDirectory() as tmp:
+    # Windows can keep the folder locked for a moment after the CLI exits: don't fail on cleanup.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         system_file = Path(tmp) / "system_prompt.txt"
         system_file.write_text(SYSTEM_PROMPT, encoding="utf-8")
         cmd = [exe, "-p", "--output-format", "json", "--tools", "", "--system-prompt-file", str(system_file),
@@ -411,7 +420,10 @@ def request_claude_code(prompt: str, model: str | None = None, timeout_s: int = 
         detail = (proc.stderr or proc.stdout).strip()[-500:]
         raise DraftEngineError(f"Claude Code exited with code {proc.returncode}: {detail}") from exc
     if envelope.get("is_error") or proc.returncode != 0:
-        raise DraftEngineError(f"Claude Code reported an error: {str(envelope.get('result', ''))[:500]}")
+        detail = str(envelope.get("result", ""))[:500]
+        hint = (f" (sign the CLI in once: run `{exe}` in a terminal and type /login)"
+                if "log" in detail.lower() and "in" in detail.lower() else "")
+        raise DraftEngineError(f"Claude Code reported an error: {detail}{hint}")
     structured = envelope.get("structured_output")
     if isinstance(structured, dict):
         return structured

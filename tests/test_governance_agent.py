@@ -212,7 +212,7 @@ def test_claude_code_engine_needs_no_api_key(close: CloseResult, facts: dict[str
 def test_claude_code_errors_are_explicit(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[dict] = []
     _fake_claude_code(monkeypatch, [{"type": "result", "is_error": True, "result": "Not logged in"}], calls)
-    with pytest.raises(G.DraftEngineError, match="Not logged in"):
+    with pytest.raises(G.DraftEngineError, match="Not logged in.*/login"):
         G.request_claude_code("x")
     monkeypatch.setattr(G, "claude_code_path", lambda: None)
     with pytest.raises(G.DraftEngineError, match="not found"):
@@ -232,3 +232,14 @@ def test_cli_offline_engine_end_to_end(data_dir: Path, tmp_path: Path) -> None:
     G.main(["--data", str(data_dir), "--out", str(tmp_path), "--engine", "offline"])
     G.main(["--data", str(data_dir), "--out", str(tmp_path), "--verify"])
     assert "offline template" in (tmp_path / G.RENDERED_FILE).read_text(encoding="utf-8")
+
+
+def test_claude_code_found_in_native_install_folder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Windows' native installer puts claude.exe in ~/.local/bin without always adding it to PATH."""
+    monkeypatch.setattr(G.shutil, "which", lambda name: None)
+    monkeypatch.setattr(G.Path, "home", classmethod(lambda cls: tmp_path))
+    assert G.claude_code_path() is None
+    exe = tmp_path / ".local" / "bin" / "claude.exe"
+    exe.parent.mkdir(parents=True)
+    exe.write_text("", encoding="utf-8")
+    assert G.claude_code_path() == str(exe)

@@ -17,16 +17,20 @@ the expense boundary (IFRS 17 B65-B66), the timing of acquisition costs, claims 
 Adjustment and Loss Component. That work typically takes three to five days after the figures are otherwise final.
 This pipeline does it as part of the close.
 
-> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and
-> neither one needs the other to run.
+> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
 >
 > | Project | Business | IFRS 17 model | Question it answers |
-> |---|---|---|---|
-> | [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | Life | expenses flow through the Contractual Service Margin | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
-> | **Prism-PC-Bridge** (this repository) | Property & Casualty | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+> | :-- | :-- | :-- | :-- |
+> | [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+> | [Prism-CSM](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
+> | **Prism-PC-Bridge** (this repository) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+> | [Prism-RI](https://github.com/fxcarttanneur/prism-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 >
-> What the two share is the expense method: the same B65/B66 split by a step-down of support costs. Prism-PC-Bridge
-> implements it again for P&C in `src/prism_pc/expense_adapter.py`; no code is shared between the repositories.
+> Prism-PC-Bridge uses the same B65/B66 step-down method as Prism-17, implemented again for P&C in
+> `src/prism_pc/expense_adapter.py`. Prism-RI starts its walk from the gross spread explained here. No code is shared
+> between the repositories.
+>
+> [Prism Suite](https://github.com/fxcarttanneur/prism-suite) runs the four modules in one close from a single command line.
 
 > **Status:** a working prototype on synthetic data. It has the dual-ledger close, the Combined Ratio walk, eight
 > control gates, an Audit Pack, AI-drafted commentary that a person reviews, documentation generated from the code and

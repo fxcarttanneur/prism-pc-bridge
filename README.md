@@ -216,8 +216,8 @@ browser or on your computer. The same pages are in [`docs/`](docs/). Nobody type
 ## How to cite
 
 Each GitHub release is archived on Zenodo. Cite all versions with
-[10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818), or v0.1.0 alone with
-[10.5281/zenodo.25380819](https://doi.org/10.5281/zenodo.25380819). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
+[10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818). That page
+also lists the DOI of each single version. Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
 button gives them in APA and BibTeX.
 
 ## Author
